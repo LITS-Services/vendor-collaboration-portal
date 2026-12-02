@@ -1,0 +1,53 @@
+<div class="px-1 py-2" [formGroup]="form">
+  <div class="alert alert-light border text-center text-muted py-2 my-2 rounded" *ngIf="itemsForm.length === 0">
+    <i class="ft-info me-1"></i> There are no purchase order lines with remaining quantity to ship.
+  </div>
+
+  <div class="table-card table-card--add-shipment" *ngIf="itemsForm.length > 0">
+    <div class="table-inner table-inner--add-shipment">
+      <div class="table__row table__row--head table__row--add-shipment">
+        <div>ITEM</div>
+        <div class="text-center">ORDERED QTY</div>
+        <div class="text-center">SHIPPED QTY</div>
+        <div class="text-center">REMAINING QTY</div>
+        <div class="text-center">QTY TO SHIP</div>
+        <div class="text-center">SHIPMENT DATE</div>
+      </div>
+
+      <div class="table-scroll table-scroll--add-shipment" formArrayName="items">
+        <div class="table__row table__row--add-shipment" *ngFor="let item of itemsForm.controls; let i = index" [formGroupName]="i">
+          <div>
+            <span class="item-title">{{ item.get('itemName')?.value }}</span>
+          </div>
+          <div class="text-center mono">{{ item.get('orderedQty')?.value }}</div>
+          <div class="text-center mono">{{ item.get('shippedQty')?.value }}</div>
+          <div class="text-center mono fw-semibold">{{ item.get('remainingQty')?.value }}</div>
+          <div>
+            <input type="number" class="form-control form-control-sm" formControlName="quantity"
+              min="0" step="any" [attr.max]="item.get('remainingQty')?.value"
+              [class.is-invalid]="!!quantityError(item)">
+            <small class="text-danger d-block mt-1" *ngIf="quantityError(item) as error">
+              {{ error }}
+            </small>
+          </div>
+          <div>
+            <input type="date" class="form-control form-control-sm" formControlName="shipmentDate"
+              [class.is-invalid]="!!dateError(item)">
+            <small class="text-danger d-block mt-1" *ngIf="dateError(item) as error">
+              {{ error }}
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="closed.emit()" [disabled]="loading">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary btn-sm" (click)="save()" [disabled]="!canSaveShipment() || loading">
+      <i class="ft-save me-1"></i> Save
+    </button>
+  </div>
+</div>

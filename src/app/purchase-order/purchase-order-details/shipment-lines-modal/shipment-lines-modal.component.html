@@ -11,14 +11,14 @@
   </div>
 
   <div class="alert alert-light border text-center text-muted py-2 my-3 rounded" *ngIf="itemsForm.length === 0 && !loading">
-    <i class="ft-info me-1"></i> No shipment detail has been added yet.
+    <i class="ft-info me-1"></i> No shipment has been recorded for this item yet.
   </div>
 
   <div class="table-card table-card--shipment-lines" *ngIf="itemsForm.length > 0">
     <div class="table-inner table-inner--shipment-lines">
       <div class="table__row table__row--head table__row--shipment-lines">
         <div class="text-center">#</div>
-        <div class="text-center">QTY TO SHIP</div>
+        <div class="text-center">QTY SHIPPED</div>
         <div class="text-center">SHIPMENT DATE</div>
       </div>
 
@@ -26,14 +26,10 @@
         <div class="table__row table__row--shipment-lines" *ngFor="let item of itemsForm.controls; let i = index" [formGroupName]="i">
           <div class="text-center mono row-index-cell">{{ i + 1 }}</div>
           <div>
-            <input type="number" class="form-control form-control-sm" formControlName="quantity" min="1"
-                   [class.is-invalid]="item.get('error')?.value">
-            <small class="text-danger d-block mt-1" *ngIf="item.get('error')?.value">
-              <i class="ft-alert-circle me-1"></i>{{ item.get('error')?.value }}
-            </small>
+            <input type="number" class="form-control form-control-sm" formControlName="quantity" disabled>
           </div>
           <div>
-            <input type="date" class="form-control form-control-sm" formControlName="shipmentDate">
+            <input type="date" class="form-control form-control-sm" formControlName="shipmentDate" disabled>
           </div>
         </div>
       </div>
@@ -41,15 +37,9 @@
   </div>
 
   <div class="text-end fw-bold mt-3" *ngIf="itemsForm.length > 0">
-    Total Qty to Ship:
-    <span [ngClass]="totalShipped > orderedQty ? 'text-danger' : 'text-success'">
+    Total Shipped:
+    <span [ngClass]="totalShipped >= orderedQty ? 'text-success' : 'text-primary'">
       {{ totalShipped }} / {{ orderedQty }}
     </span>
-  </div>
-
-  <div class="mt-3">
-    <button type="button" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center" (click)="addRow()">
-      <i class="ft-plus me-1"></i> Add Row
-    </button>
   </div>
 </div>

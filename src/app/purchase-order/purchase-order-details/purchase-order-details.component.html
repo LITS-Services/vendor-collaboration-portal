@@ -189,7 +189,12 @@
     </div>
 
     <div *ngIf="selectedTab === 'shipment-details'">
-      <ngx-datatable class="bootstrap core-bootstrap" [rows]="poDetails?.items ?? []" [columnMode]="'force'"
+      <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center" (click)="openAddShipment()">
+          <i class="ft-plus me-1"></i> Add new Shipment
+        </button>
+      </div>
+      <ngx-datatable class="bootstrap core-bootstrap" [rows]="shipmentTabItems" [columnMode]="'force'"
         [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true"
         [loadingIndicator]="loading">
 
@@ -222,6 +227,18 @@
         <ngx-datatable-column name="Ordered Qty" prop="quantity" [sortable]="false" [width]="120" [minWidth]="110">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ row.quantity ?? row.orderedQuantity ?? row.qty ?? 0 }}
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Shipping Qty" prop="shippedQuantity" [sortable]="false" [width]="120" [minWidth]="110">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ row.shippedQuantity ?? 0 }}
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Remaining Qty" [sortable]="false" [width]="130" [minWidth]="120">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ remainingQty(row) }}
           </ng-template>
         </ngx-datatable-column>
 
@@ -361,7 +378,7 @@
         [inModal]="true" (stateChange)="onReturnStateChange($event)"></app-return-details>
     </div>
     <div class="modal-footer modal-footer-soft"
-      *ngIf="(selectedShipmentId && !modalShipmentReadyForPosting) || selectedPoLineId || selectedInvoicePoId">
+      *ngIf="(selectedShipmentId && !modalShipmentReadyForPosting) || selectedInvoicePoId">
       <ng-container *ngIf="selectedShipmentId && !modalShipmentReadyForPosting">
         <button *ngIf="modalShipmentIsEdit" class="btn modal-action-btn modal-cancel-shipment-btn"
           (click)="cancelShipmentFromModal()">
@@ -374,13 +391,6 @@
           <span>{{ modalShipmentIsEdit ? 'Update Shipment Details' : 'Submit Shipment Details' }}</span>
         </button>
       </ng-container>
-      <ng-container *ngIf="selectedPoLineId">
-        <button class="btn btn-primary modal-action-btn" [disabled]="!modalShipmentLinesReady"
-          (click)="saveShipmentLinesFromModal()">
-          <i class="ft-save me-1"></i>
-          <span>Save</span>
-        </button>
-      </ng-container>
       <ng-container *ngIf="selectedInvoicePoId">
         <button class="btn btn-primary modal-action-btn" [disabled]="!modalInvoiceReady || !modalInvoiceIsEdit"
           (click)="downloadInvoiceFromModal()">
@@ -388,6 +398,18 @@
           <span>Download PDF</span>
         </button>
       </ng-container>
+    </div>
+  </ng-template>
+
+  <ng-template #addShipmentModal>
+    <div class="modal-header modal-header-soft">
+      <h5 class="modal-title">{{ modalTitle }}</h5>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+    </div>
+    <div class="modal-body modal-body-soft">
+      <app-add-shipment-modal [lines]="addShipmentLines"
+        (closed)="closeModal()"
+        (saved)="onAddShipmentSaved()"></app-add-shipment-modal>
     </div>
   </ng-template>
 </section>

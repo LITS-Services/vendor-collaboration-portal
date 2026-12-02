@@ -4,7 +4,7 @@ import { GrnDetailsComponent } from 'app/purchase-order/purchase-order-details/g
 import { InvoiceComponent } from 'app/purchase-order/purchase-order-details/invoice/invoice.component';
 import { ReturnDetailsComponent } from 'app/purchase-order/purchase-order-details/return-details/return-details.component';
 import { ShipmentDetailsComponent } from 'app/purchase-order/purchase-order-details/shipment-details/shipment-details.component';
-import { ShipmentLinesModalComponent } from 'app/purchase-order/purchase-order-details/shipment-lines-modal/shipment-lines-modal.component';
+import { AddShipmentLine } from 'app/purchase-order/purchase-order-details/add-shipment-modal/add-shipment-modal.component';
 import { PurchaseOrderService } from 'app/shared/services/purchase-order.service';
 import { ShipmentService } from 'app/shared/services/shipment.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -31,6 +31,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   itemsExpanded: boolean = true;
   selectedTab: any = 'po-details';
   shipments: any[] = [];
+  shipmentTabItems: any[] = [];
   grnList: any[] = [];
   invoiceList: any[] = [];
   returnsList: any[] = [];
@@ -74,6 +75,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.purchaseOrderService.getPurchaseOrderById(this.poId).subscribe({
       next: (res) => {
         this.poDetails = res;
+        this.refreshShipmentTabItems();
         this.loading = false;
         this.spinner.hide();
         this.cdr.detectChanges();
@@ -309,18 +311,29 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   }
 
   // --- Shipment Lines Modal Logic ---
-  @ViewChild('shipmentLinesModalComp') shipmentLinesModalComp?: ShipmentLinesModalComponent;
+  @ViewChild('addShipmentModal') addShipmentModal!: TemplateRef<any>;
   selectedPoLineId?: number;
   selectedOrderedQty = 0;
   selectedItemName = '';
   modalShipmentLinesReady = false;
+  addShipmentLines: AddShipmentLine[] = [];
+
+  refreshShipmentTabItems(): void {
+    this.shipmentTabItems = this.poDetails?.items ?? [];
+  }
+
+  remainingQty(item: any): number {
+    const ordered = Number(item?.quantity ?? item?.orderedQuantity ?? item?.qty ?? 0);
+    const shipped = Number(item?.shippedQuantity ?? 0);
+    const remaining = ordered - shipped;
+    return remaining > 0.0000001 ? remaining : 0;
+  }
 
   openShipmentLineDetail(row: any) {
     this.selectedPoLineId = row.id || row.purchaseOrderLineId;
     this.selectedOrderedQty = row.quantity ?? row.orderedQuantity ?? row.qty ?? 0;
     this.selectedItemName = row.itemName ?? row.item ?? '-';
 
-    // Reset other modal selections
     this.selectedShipmentId = undefined;
     this.selectedGrnId = undefined;
     this.selectedInvoicePoId = undefined;
@@ -331,13 +344,33 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.modalRef = this.modalService.open(this.detailModal, { size: 'lg', centered: true, scrollable: true });
   }
 
+  openAddShipment() {
+    this.addShipmentLines = this.shipmentTabItems
+      .filter((item: any) => this.remainingQty(item) > 0)
+      .map((item: any) => ({
+        purchaseOrderLineId: Number(item.purchaseOrderLineId || item.id),
+        itemName: item.itemName ?? item.item ?? '-',
+        orderedQty: Number(item.quantity ?? item.orderedQuantity ?? item.qty ?? 0),
+        shippedQty: Number(item.shippedQuantity ?? 0),
+        remainingQty: this.remainingQty(item)
+      }));
+    this.selectedPoLineId = undefined;
+    this.selectedShipmentId = undefined;
+    this.selectedGrnId = undefined;
+    this.selectedInvoicePoId = undefined;
+    this.selectedReturnId = undefined;
+    this.modalTitle = 'Add new Shipment';
+    this.modalRef = this.modalService.open(this.addShipmentModal, { size: 'xl', centered: true, scrollable: true });
+  }
+
   onShipmentLinesStateChange(event: { ready: boolean }) {
     this.modalShipmentLinesReady = event.ready;
     this.cdr.detectChanges();
   }
 
-  saveShipmentLinesFromModal() {
-    this.shipmentLinesModalComp?.save();
+  onAddShipmentSaved() {
+    this.closeModal();
+    this.loadPurchaseOrder();
   }
   // ----------------------------------
 
