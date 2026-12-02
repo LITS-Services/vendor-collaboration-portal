@@ -52,6 +52,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   modalInvoiceIsEdit = false;
   modalGrnReady = false;
   modalReturnReady = false;
+  requestingInvoice = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -277,6 +278,25 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   requestInvoiceFromGrn() {
     this.closeModal();
     this.selectTab('invoice-details');
+  }
+
+  requestInvoice() {
+    if (!this.poId || this.requestingInvoice) {
+      return;
+    }
+
+    this.requestingInvoice = true;
+    this.purchaseOrderService.requestInvoice(this.poId).subscribe({
+      next: (res) => {
+        this.requestingInvoice = false;
+        if (res && typeof res === 'object' && res.isSuccess === false) {
+          return;
+        }
+      },
+      error: () => {
+        this.requestingInvoice = false;
+      }
+    });
   }
 
   requestForPayment() {

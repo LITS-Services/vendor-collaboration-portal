@@ -46,6 +46,10 @@ export class PurchaseOrderService {
     return this.http.get<any>(`${this.baseUrl}/get-grn?id=${purchaseOrderId}`);
   }
 
+  requestInvoice(purchaseOrderId: number) {
+    return this.http.post<any>(`${this.baseUrl}/request-invoice`, { purchaseOrderId });
+  }
+
   requestForPayment(purchaseOrderId: number) {
     return this.http.post<any>(`${this.baseUrl}/request-for-payment`, { purchaseOrderId: purchaseOrderId });
   }
