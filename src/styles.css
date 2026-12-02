@@ -847,6 +847,22 @@ table.dataTable thead th,
   width: 100% !important;
 }
 
+@media (max-width: 1199.98px) {
+  .ngx-datatable:not(.scroll-horz) datatable-scroller,
+  .ngx-datatable.scroll-horz datatable-scroller {
+    width: auto !important;
+    min-width: 100% !important;
+  }
+
+  .ngx-datatable .datatable-body {
+    overflow-x: auto !important;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+}
+
 /* Responsive layout shell offsets (never affect auth/blank pages or ng-otp-input) */
 @media (max-width: 1199.98px) {
   body.vertical-overlay-menu .main-menu.menu-fixed {
@@ -919,9 +935,24 @@ table.dataTable thead th,
   }
 }
 
-@media (max-width: 375px) {
-  body.vertical-overlay-menu:not(.blank-page):not(.auth-page) app-full-layout > .wrapper {
-    top: 68px !important;
+@media (max-width: 991.98px) {
+  .ngx-datatable .datatable-footer .datatable-footer-inner,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-footer-inner {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+
+  .ngx-datatable .datatable-footer .datatable-pager .pager,
+  .ngx-datatable.bootstrap .datatable-footer .datatable-pager .pager,
+  .pagination {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+  }
+
+  .filter-dropdown {
+    min-width: 0 !important;
+    width: min(290px, calc(100vw - 24px)) !important;
   }
 }
 

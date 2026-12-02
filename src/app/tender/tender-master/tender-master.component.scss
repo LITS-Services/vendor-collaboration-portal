@@ -350,6 +350,12 @@ h1{
   color: white;
   overflow: hidden;
   height: 180px !important;
+
+  @media (max-width: 991.98px) {
+    height: auto !important;
+    min-height: 180px;
+    overflow: visible;
+  }
   // &::before {
   //   content: "";
   //   position: absolute;

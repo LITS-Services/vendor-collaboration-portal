@@ -221,7 +221,6 @@ p {
 
 :host ::ng-deep #turnstile-container > div,
 :host ::ng-deep #turnstile-container iframe {
-  width: 100% !important;
   max-width: 100%;
 }
 
@@ -328,7 +327,7 @@ input[formControlName="password"] {
   }
 
   .card-body {
-    padding: 12px 4px;
+    padding: 12px;
   }
 }
 

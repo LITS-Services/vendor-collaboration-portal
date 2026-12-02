@@ -31,6 +31,10 @@
     .navbar-header {
       width: 175px;
 
+      @media (max-width: 1199.98px) {
+        width: auto;
+      }
+
       .nav-item {
         padding-top: .25rem;
         padding-bottom: .25rem;

@@ -48,6 +48,11 @@
   top: 0;
   height: 100%;
   overflow: hidden;
+
+  @media (max-width: 1199.98px) {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
   min-height: calc(100vh - 3.98rem);
 
   .content-header {
@@ -621,6 +626,11 @@ body {
   top: 0;
   left: -20px;
   z-index: 1036;
+
+  @media (max-width: 1199.98px) {
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .sidebar-header {
@@ -734,6 +744,36 @@ body {
     right: 14px;
     top: 25px;
     color: $white;
+
+    @media (max-width: 1199.98px) {
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      margin-left: auto;
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .logo {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 6px;
+
+      &::after {
+        display: none !important;
+        content: none !important;
+      }
+    }
+
+    .logo-text {
+      float: none !important;
+    }
   }
 }
 
