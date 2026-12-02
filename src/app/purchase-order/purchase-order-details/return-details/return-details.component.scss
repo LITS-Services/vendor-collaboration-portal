@@ -11,7 +11,7 @@ input[disabled] {
 .cstm-ui-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
@@ -107,7 +107,6 @@ input[disabled] {
   padding: 10px 14px;
   align-items: center;
   width: 100%;
-  max-width: 100%;
   box-sizing: border-box;
 
   &:not(.table__row--head) {
@@ -147,7 +146,8 @@ input[disabled] {
   text-transform: uppercase !important;
   white-space: normal;
   overflow: hidden;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
   line-height: 1.25;
 }
 
@@ -173,27 +173,33 @@ input[disabled] {
   display: none;
 }
 
+.table-inner--returns {
+  min-width: 960px;
+}
+
 .table__row--returns {
   grid-template-columns:
-    minmax(0, 0.9fr)  /* Item No */
-    minmax(0, 1.4fr)  /* Description */
-    minmax(0, 0.9fr)  /* Received Qty */
-    minmax(0, 0.9fr)  /* Accepted Qty */
-    minmax(0, 0.9fr)  /* Rejected Qty */
-    minmax(0, 0.9fr)  /* Return Qty */
-    minmax(0, 1.1fr)  /* Unit Cost */
-    minmax(0, 1.1fr)  /* Condition */
-    minmax(0, 1.2fr); /* Remarks */
+    minmax(80px, 0.9fr)   /* Item No */
+    minmax(130px, 1.4fr)  /* Description */
+    minmax(85px, 0.9fr)   /* Received Qty */
+    minmax(85px, 0.9fr)   /* Accepted Qty */
+    minmax(85px, 0.9fr)   /* Rejected Qty */
+    minmax(85px, 0.9fr)   /* Return Qty */
+    minmax(105px, 1.1fr)  /* Unit Cost */
+    minmax(100px, 1.1fr)  /* Condition */
+    minmax(110px, 1.2fr); /* Remarks */
 }
 
 .table-scroll--returns {
   max-height: 230px;
-  overflow-x: auto;
+  overflow-x: visible;
   overflow-y: auto;
 }
 
 .table-card--returns {
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   width: 100%;
 }
 
@@ -257,5 +263,34 @@ input[disabled] {
     font-size: 0.95rem;
     color: #868e96;
     margin: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .table__row {
+    padding: 8px 10px;
+  }
+
+  .table__row--head,
+  .table__row--head > div {
+    font-size: 12px !important;
+  }
+
+  .empty-state {
+    padding: 1.75rem 1rem;
+    margin: 1rem 0;
+
+    .empty-icon {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-message {
+      font-size: 1.05rem;
+    }
+
+    .empty-submessage {
+      font-size: 0.875rem;
+    }
   }
 }

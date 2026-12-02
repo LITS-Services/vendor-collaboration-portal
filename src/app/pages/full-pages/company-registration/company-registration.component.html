@@ -6,9 +6,9 @@
 
     <div class="row">
 
-        <div class="col-6 gap-2 d-flex align-items-center">
-            <button class="btn btn-outline-secondary rounded-circle" (click)="goBack()"
-                style="position: sticky; width: 40px; height: 40px; display: flex ; align-items: center; justify-content: center;">
+        <div class="col-12 gap-2 d-flex align-items-center">
+            <button class="btn btn-outline-secondary rounded-circle flex-shrink-0" type="button" (click)="goBack()"
+                style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
                 <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
             </button>
             <h1 class="mb-0">Company Profile</h1>
@@ -54,28 +54,28 @@
 
     <!-- Reusable Tab Navigation Buttons -->
     <ng-template #tabNavButtons>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 tab-nav-actions">
             <ng-container *ngIf="isEditMode; else newCompanyNav">
-                <button class="btn btn-primary" (click)="submitForm()" [disabled]="isLoading || isReadOnly">
-                    <i class="fa fa-spinner fa-spin mr-1" *ngIf="isLoading"></i>
+                <button class="btn btn-primary text-nowrap" type="button" (click)="submitForm()" [disabled]="isLoading || isReadOnly">
+                    <i class="fa fa-spinner fa-spin me-1" *ngIf="isLoading"></i>
                     Update Company
                 </button>
             </ng-container>
 
             <ng-template #newCompanyNav>
-                <button *ngIf="!isFirstTab()" type="button" class="btn btn-outline-secondary" (click)="goToPrevTab()"
+                <button *ngIf="!isFirstTab()" type="button" class="btn btn-outline-secondary text-nowrap" (click)="goToPrevTab()"
                     [disabled]="isFirstTab()">
                     Back
                 </button>
 
-                <button type="button" class="btn btn-primary d-flex align-items-center gap-1" *ngIf="!isLastTab()"
+                <button type="button" class="btn btn-primary d-flex align-items-center gap-1 text-nowrap" *ngIf="!isLastTab()"
                     (click)="goToNextTab()">
                     Next <i class="fa fa-chevron-right next-icon"></i>
                 </button>
 
-                <button type="button" class="btn btn-primary" *ngIf="isLastTab()" (click)="submitForm()"
+                <button type="button" class="btn btn-primary text-nowrap" *ngIf="isLastTab()" (click)="submitForm()"
                     [disabled]="isLoading">
-                    <i class="fa fa-spinner fa-spin mr-1" *ngIf="isLoading"></i>
+                    <i class="fa fa-spinner fa-spin me-1" *ngIf="isLoading"></i>
                     Submit Company
                 </button>
             </ng-template>
@@ -101,7 +101,7 @@
                                     <label>Company Name <span class="text-danger">*</span>
                                         <i class="fa fa-info-circle text-muted ms-1"
                                             ngbTooltip="The company name must match your trade license name."
-                                            placement="right"></i>
+                                            container="body" placement="auto"></i>
                                     </label>
                                     <input type="text" class="form-control" [(ngModel)]="companyName"
                                         [disabled]="isReadOnly" placeholder="Enter trade license name">
@@ -123,7 +123,7 @@
                                     <label>TRN (Tax Registration Number) <span class="text-danger">*</span>
                                         <i class="fa fa-info-circle text-muted ms-1"
                                             ngbTooltip="Enter your 15-digit Tax Registration Number"
-                                            placement="right"></i>
+                                            container="body" placement="auto"></i>
                                     </label>
                                     <input type="text" class="form-control" [(ngModel)]="trn" [disabled]="isReadOnly"
                                         placeholder="e.g., 100xxxxxxxxxxxx" maxlength="15">
@@ -213,7 +213,7 @@
                                     <label>Categories
                                         <i class="fa fa-info-circle text-muted ms-1"
                                             ngbTooltip="Select categories associated with your company"
-                                            placement="right"></i>
+                                            container="body" placement="auto"></i>
                                     </label>
                                     <ng-select #catSelect class="custom-select-ui" [items]="categoryOptions"
                                         bindLabel="name" bindValue="id" [multiple]="true" [searchable]="false"
@@ -415,12 +415,12 @@
 
                 <div *ngIf="selectedTab === 'purchasing'">
                     <div class="row cstm-vertical-gap">
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Primary currency
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Select the main currency used for transactions with this company"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <select class="form-control" [(ngModel)]="primaryCurrency" [disabled]="isReadOnly">
                                 <option value="" disabled selected hidden></option>
@@ -430,26 +430,11 @@
                             </select>
                         </div>
 
-                        <!-- <div class="col-md-3 mt-1 form-group">
-                                                    <label>
-                                                        Primary contact
-                                                        <i class="fa fa-info-circle text-muted ms-1"
-                                                            ngbTooltip="Choose the main contact person for this vendor"
-                                                            placement="right"></i>
-                                                    </label>
-                                                    <select class="form-control" [(ngModel)]="employeeResponsible"
-                                                        [disabled]="isReadOnly">
-                                                        <option value="" disabled selected hidden></option>
-                                                        <option *ngFor="let c of contactList">{{ c.description }}
-                                                        </option>
-                                                    </select>
-                                                </div> -->
-
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Vendor type
                                 <i class="fa fa-info-circle text-muted ms-1"
-                                    ngbTooltip="Specify whether this vendor is Local or Foreign" placement="right"></i>
+                                    ngbTooltip="Specify whether this vendor is Local or Foreign" container="body" placement="auto"></i>
                             </label>
                             <select class="form-control" [(ngModel)]="vendorCategory" [disabled]="isReadOnly">
                                 <option value="" disabled selected hidden></option>
@@ -458,68 +443,56 @@
                             </select>
                         </div>
 
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Line of business
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Enter the industry or line of business this company operates in"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <input type="text" class="form-control" [(ngModel)]="lineOfBusiness" [disabled]="isReadOnly"
                                 placeholder="Enter line of business">
                         </div>
 
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Birth country
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Enter the country where the vendor or company was originally established"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <input type="text" class="form-control" [(ngModel)]="birthCountry" [disabled]="isReadOnly"
                                 placeholder="Enter birth country">
                         </div>
 
-                        <!-- <div class="col-md-3 mt-1 form-group">
-                                                    <label>
-                                                        Employee responsible
-                                                        <i class="fa fa-info-circle text-muted ms-1"
-                                                            ngbTooltip="Enter the employee responsible for managing this vendor relationship"
-                                                            placement="right"></i>
-                                                    </label>
-                                                    <input type="text" class="form-control"
-                                                        [(ngModel)]="employeeResponsible" [disabled]="isReadOnly"
-                                                        placeholder="Enter employee responsible">
-                                                </div> -->
-
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Segment
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Enter the business segment this vendor belongs to"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <input type="text" class="form-control" [(ngModel)]="segment" [disabled]="isReadOnly"
                                 placeholder="Enter segment">
                         </div>
 
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Speciality
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Enter the specific expertise or speciality of this vendor"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <input type="text" class="form-control" [(ngModel)]="speciality" [disabled]="isReadOnly"
                                 placeholder="Enter speciality">
                         </div>
 
-                        <div class="col-md-3 mt-1 form-group">
+                        <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                             <label>
                                 Chain
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Enter the chain or group the company is associated with"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <input type="text" class="form-control" [(ngModel)]="chain" [disabled]="isReadOnly"
                                 placeholder="Enter chain">
@@ -530,7 +503,7 @@
                                 Note
                                 <i class="fa fa-info-circle text-muted ms-1"
                                     ngbTooltip="Add any additional notes or remarks about this vendor"
-                                    placement="right"></i>
+                                    container="body" placement="auto"></i>
                             </label>
                             <textarea class="form-control" rows="3" [(ngModel)]="note" [disabled]="isReadOnly"
                                 placeholder="Enter note"></textarea>
@@ -542,7 +515,7 @@
                 <div *ngIf="selectedTab === 'bank'">
                     <form [formGroup]="bankForm">
                         <div class="row mb-3 cstm-vertical-gap">
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Bank Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" formControlName="bankName"
                                     placeholder="Enter bank name"
@@ -553,7 +526,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Account Holder Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" formControlName="accountHolderName"
                                     placeholder="Enter account holder name"
@@ -564,7 +537,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Account Number <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" formControlName="accountNumber"
                                     placeholder="Enter account number"
@@ -575,7 +548,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>IBAN <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" formControlName="iban" placeholder="Enter IBAN"
                                     [ngClass]="{'is-invalid': bankForm.get('iban').invalid && bankForm.get('iban').touched}">
@@ -585,25 +558,25 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>SWIFT / BIC Code</label>
                                 <input type="text" class="form-control" formControlName="swiftCode"
                                     placeholder="Enter SWIFT / BIC code">
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Branch Name</label>
                                 <input type="text" class="form-control" formControlName="branchName"
                                     placeholder="Enter branch name">
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Branch Address</label>
                                 <input type="text" class="form-control" formControlName="branchAddress"
                                     placeholder="Enter branch address">
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Country <span class="text-danger">*</span></label>
                                 <select class="form-control" formControlName="bankCountry"
                                     [ngClass]="{'is-invalid': bankForm.get('bankCountry').invalid && bankForm.get('bankCountry').touched}">
@@ -620,7 +593,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 mt-1 form-group">
+                            <div class="col-12 col-sm-6 col-lg-3 mt-1 form-group">
                                 <label>Currency <span class="text-danger">*</span></label>
                                 <select class="form-control" formControlName="bankCurrency"
                                     [ngClass]="{'is-invalid': bankForm.get('bankCurrency').invalid && bankForm.get('bankCurrency').touched}">
@@ -637,7 +610,7 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex justify-content-end mt-3">
+                            <div class="col-12 d-flex justify-content-end mt-2">
                                 <button type="button" class="btn btn-primary" *ngIf="!isReadOnly" (click)="addBank()">
                                     {{ editingBankIndex === null ? 'Add Bank' : 'Update Bank' }}
                                 </button>

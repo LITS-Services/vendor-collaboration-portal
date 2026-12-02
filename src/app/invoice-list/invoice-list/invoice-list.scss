@@ -39,6 +39,7 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -119,4 +120,16 @@
 .datatable-header-cell.action-cell {
   text-align: right !important;
   padding-right: 28px;
+}
+
+@media (max-width: 576px) {
+  .proposal-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .status-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
 }

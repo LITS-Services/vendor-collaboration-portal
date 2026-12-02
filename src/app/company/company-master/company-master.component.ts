@@ -132,7 +132,22 @@ export class CompanyMasterComponent implements OnInit {
         categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
         axisBorder: { color: "#BDBDBD44" }
       },
-      tooltip: { y: { formatter: (val) => "$" + val + " thousands" } }
+      tooltip: { y: { formatter: (val) => "$" + val + " thousands" } },
+      responsive: [
+        {
+          breakpoint: 577,
+          options: {
+            chart: {
+              height: 260
+            },
+            plotOptions: {
+              bar: {
+                columnWidth: '50%'
+              }
+            }
+          }
+        }
+      ]
     };
   }
 

@@ -74,6 +74,7 @@ type AreaChartOptions = {
   markers: ApexMarkers;
   legend: ApexLegend;
   colors?: string[];
+  responsive?: ApexResponsive[];
 };
 
 type RadialChartOptions = {
@@ -85,6 +86,7 @@ type RadialChartOptions = {
   fill: ApexFill;
   tooltip: ApexTooltip;
   colors?: string[];
+  responsive?: ApexResponsive[];
 };
 
 export interface VendorTopItemVM {
@@ -381,7 +383,18 @@ export class Dashboard1Component implements OnInit {
       },
 
       fill: { type: 'solid' },
-      tooltip: { enabled: false }
+      tooltip: { enabled: false },
+      responsive: [
+        {
+          breakpoint: 577,
+          options: {
+            chart: {
+              height: 260,
+              offsetY: -8
+            }
+          }
+        }
+      ]
     };
   }
 
@@ -588,7 +601,10 @@ export class Dashboard1Component implements OnInit {
         categories: labels,
         axisBorder: { show: false },
         axisTicks: { show: false },
-        labels: { style: { colors: '#8B9B93', fontSize: '12px' } },
+        labels: {
+          hideOverlappingLabels: true,
+          style: { colors: '#8B9B93', fontSize: '12px' }
+        },
         crosshairs: {
           show: true,
           stroke: { color: '#2B2F2D', width: 1, dashArray: 4 }
@@ -623,7 +639,30 @@ export class Dashboard1Component implements OnInit {
           </div>
         `;
         }
-      }
+      },
+
+      responsive: [
+        {
+          breakpoint: 577,
+          options: {
+            chart: {
+              height: 220
+            },
+            xaxis: {
+              labels: {
+                hideOverlappingLabels: true,
+                style: { colors: '#8B9B93', fontSize: '10px' }
+              }
+            },
+            yaxis: {
+              labels: {
+                style: { colors: '#8B9B93', fontSize: '10px' },
+                formatter: (v: number) => `${Math.round(v)}`
+              }
+            }
+          }
+        }
+      ]
     };
   }
 

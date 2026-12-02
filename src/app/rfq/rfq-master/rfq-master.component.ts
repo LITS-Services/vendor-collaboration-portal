@@ -158,7 +158,22 @@ export class RfqMasterComponent implements OnInit {
             return "$" + val + " thousands"
           }
         }
-      }
+      },
+      responsive: [
+        {
+          breakpoint: 577,
+          options: {
+            chart: {
+              height: 260
+            },
+            plotOptions: {
+              bar: {
+                columnWidth: '50%'
+              }
+            }
+          }
+        }
+      ]
     }
   }
 

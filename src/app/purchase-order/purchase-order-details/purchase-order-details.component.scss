@@ -4,7 +4,7 @@
   .cstm-ui-card {
     background: #fff;
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
@@ -147,39 +147,18 @@
     background-color: red;
   }
 
+  .po-info-card-body {
+    border: 0.5px solid #53bd53;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
   .modal-content {
     border-radius: 12px;
   }
 
   .modal-header {
     border-bottom: 1px solid #dee2e6;
-  }
-
-  .modal-header-soft {
-    background: linear-gradient(180deg, #f6fbf8 0%, #f8fbff 100%);
-    border-bottom: 1px solid #e9eef5;
-    padding: 0.9rem 1.1rem;
-  }
-
-  .modal-body-soft {
-    background-color: #ffffff;
-    padding: 1rem 1.1rem;
-  }
-
-  .modal-footer-soft {
-    background: #fbfcfe;
-    border-top: 1px solid #e9eef5;
-    padding: 0.85rem 1.1rem;
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.6rem;
-  }
-
-  .modal-action-btn {
-    min-width: 160px;
-    font-weight: 600;
-    border-radius: 0.4rem;
-    padding: 0.5rem 0.95rem;
   }
 
   .list-group-item {
@@ -354,16 +333,29 @@
   }
 
   // Items table layout (4 columns)
+  .table-card--items {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+
+  .table-inner--items {
+    min-width: 540px;
+  }
+
   .table__row--items {
     grid-template-columns:
-      minmax(0, 1.8fr)  /* Item */
-      minmax(0, 2.6fr)  /* Description */
-      minmax(0, 1.0fr)  /* Qty */
-      minmax(0, 1.2fr); /* Amount */
+      minmax(120px, 1.8fr)  /* Item */
+      minmax(180px, 2.6fr)  /* Description */
+      minmax(70px, 1.0fr)   /* Qty */
+      minmax(100px, 1.2fr); /* Amount */
   }
 
   .table-scroll--items {
     max-height: 230px;
+    overflow-x: visible;
+    overflow-y: auto;
   }
 
   .mono {
@@ -426,6 +418,7 @@
     color: #565656;
     border-radius: 22px;
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .csm-remarks-btn:hover,
@@ -481,33 +474,78 @@
   }
 }
 
-.submit-bid-page ::ng-deep .card {
-  
-}
-
-:host ::ng-deep .modal-header-soft {
+.modal-header-soft {
   background: linear-gradient(180deg, #f6fbf8 0%, #f8fbff 100%);
   border-bottom: 1px solid #e9eef5;
   padding: 0.9rem 1.1rem;
 }
 
-:host ::ng-deep .modal-body-soft {
+.modal-body-soft {
   background-color: #ffffff;
   padding: 1rem 1.1rem;
 }
 
-:host ::ng-deep .modal-footer-soft {
+.modal-footer-soft {
   background: #fbfcfe;
   border-top: 1px solid #e9eef5;
   padding: 0.85rem 1.1rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.6rem;
 }
 
-:host ::ng-deep .modal-action-btn {
+.modal-action-btn {
   min-width: 160px;
   font-weight: 600;
   border-radius: 0.4rem;
   padding: 0.5rem 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+  .submit-bid-page {
+    .expand-wrapper.expanded {
+      max-height: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .submit-bid-page {
+    .container-fluid {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .po-details-title {
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+
+    .po-info-card-body {
+      padding: 0.75rem;
+    }
+
+    .table__row {
+      padding: 8px 10px;
+    }
+
+    .table__row--head {
+      font-size: 12px !important;
+    }
+
+    .status-pill {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  }
+
+  .modal-footer-soft {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .modal-action-btn {
+    min-width: 0;
+    width: 100%;
+  }
 }

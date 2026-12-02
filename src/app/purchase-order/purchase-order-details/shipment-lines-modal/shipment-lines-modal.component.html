@@ -1,10 +1,10 @@
 <div class="px-1 py-2" [formGroup]="form">
   <div class="row mb-3">
-    <div class="col-md-8 mb-2">
+    <div class="col-12 col-md-8 mb-2">
       <label class="form-label small">Item Name</label>
       <input class="form-control form-control-sm" [value]="itemName" disabled>
     </div>
-    <div class="col-md-4 mb-2">
+    <div class="col-12 col-md-4 mb-2">
       <label class="form-label small">Ordered Qty</label>
       <input class="form-control form-control-sm" [value]="orderedQty" disabled>
     </div>
@@ -15,24 +15,26 @@
   </div>
 
   <div class="table-card table-card--shipment-lines" *ngIf="itemsForm.length > 0">
-    <div class="table__row table__row--head table__row--shipment-lines">
-      <div class="text-center">#</div>
-      <div class="text-center">QTY TO SHIP</div>
-      <div class="text-center">SHIPMENT DATE</div>
-    </div>
+    <div class="table-inner table-inner--shipment-lines">
+      <div class="table__row table__row--head table__row--shipment-lines">
+        <div class="text-center">#</div>
+        <div class="text-center">QTY TO SHIP</div>
+        <div class="text-center">SHIPMENT DATE</div>
+      </div>
 
-    <div class="table-scroll table-scroll--shipment-lines" formArrayName="items">
-      <div class="table__row table__row--shipment-lines" *ngFor="let item of itemsForm.controls; let i = index" [formGroupName]="i">
-        <div class="text-center mono">{{ i + 1 }}</div>
-        <div>
-          <input type="number" class="form-control form-control-sm" formControlName="quantity" min="1"
-                 [class.is-invalid]="item.get('error')?.value">
-          <small class="text-danger d-block mt-1" *ngIf="item.get('error')?.value">
-            <i class="ft-alert-circle me-1"></i>{{ item.get('error')?.value }}
-          </small>
-        </div>
-        <div>
-          <input type="date" class="form-control form-control-sm" formControlName="shipmentDate">
+      <div class="table-scroll table-scroll--shipment-lines" formArrayName="items">
+        <div class="table__row table__row--shipment-lines" *ngFor="let item of itemsForm.controls; let i = index" [formGroupName]="i">
+          <div class="text-center mono row-index-cell">{{ i + 1 }}</div>
+          <div>
+            <input type="number" class="form-control form-control-sm" formControlName="quantity" min="1"
+                   [class.is-invalid]="item.get('error')?.value">
+            <small class="text-danger d-block mt-1" *ngIf="item.get('error')?.value">
+              <i class="ft-alert-circle me-1"></i>{{ item.get('error')?.value }}
+            </small>
+          </div>
+          <div>
+            <input type="date" class="form-control form-control-sm" formControlName="shipmentDate">
+          </div>
         </div>
       </div>
     </div>

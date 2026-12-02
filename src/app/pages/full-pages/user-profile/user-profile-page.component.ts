@@ -25,6 +25,7 @@ export class UserProfilePageComponent implements OnInit, AfterViewInit, OnDestro
 
   public config: any = {};
   layoutSub!: Subscription;
+  private previousSidebarCollapsed: boolean | null = null;
 
   userProfileForm: FormGroup;
   // profileImage: string | ArrayBuffer | null = null;
@@ -107,15 +108,20 @@ export class UserProfilePageComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   ngAfterViewInit() {
-    let conf = this.config;
-    conf.layout.sidebar.collapsed = true;
-    this.configService.applyTemplateConfigChange({ layout: conf.layout });
+    if (typeof window !== 'undefined' && window.innerWidth >= 1200 && this.config?.layout?.sidebar) {
+      this.previousSidebarCollapsed = this.config.layout.sidebar.collapsed;
+      const conf = this.config;
+      conf.layout.sidebar.collapsed = true;
+      this.configService.applyTemplateConfigChange({ layout: conf.layout });
+    }
   }
 
   ngOnDestroy() {
-    let conf = this.config;
-    conf.layout.sidebar.collapsed = false;
-    this.configService.applyTemplateConfigChange({ layout: conf.layout });
+    if (this.previousSidebarCollapsed !== null && typeof window !== 'undefined' && window.innerWidth >= 1200 && this.config?.layout?.sidebar) {
+      const conf = this.config;
+      conf.layout.sidebar.collapsed = this.previousSidebarCollapsed;
+      this.configService.applyTemplateConfigChange({ layout: conf.layout });
+    }
     if (this.layoutSub) this.layoutSub.unsubscribe();
   }
 

@@ -123,7 +123,8 @@ h1{
     
   }
   .custom-height-modal .modal-body {
-    height: 400px !important; /* or any height you want */
+    max-height: 70vh;
+    height: auto;
     overflow-y: auto !important; /* optional: to make it scroll if content overflows */
   }
 
@@ -339,18 +340,24 @@ h1{
 }
 .card{
   border: 1px solid #BDE2CD !important;
-  border-radius: 20px !important;
+  border-radius: 16px !important;
     box-shadow: none;
 
 }
 .card-info {
   position: relative;
-  border-radius: 15px; /* Rounded corners for the card */
+  border-radius: 16px; /* Rounded corners for the card */
   // background-color: #249D57;
   padding: 20px;
   color: white;
   overflow: hidden;
-  height: 180px !important;
+  min-height: 180px;
+  height: auto;
+  margin: 0;
+
+  .card-title {
+    padding-right: 48px;
+  }
   // &::before {
   //   content: "";
   //   position: absolute;
@@ -407,21 +414,57 @@ h1{
   font-size: 1.2rem; /* Adjust icon size as needed */
 }
 
-dash-title{
+.dash-title {
   font-weight: 500;
 }
 
-.dash-desc{
+.dash-desc {
   font-weight: 400;
   font-size: 13px;
 }
 
-.primary-color{
+.primary-color {
   color: #249D57 !important;
 }
 
-.sec-color{
+.sec-color {
   color: #BDE2CD !important;
+}
+
+#donut-dashboard-chart,
+#line-chart1 {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 20px !important;
+    line-height: 1.3;
+  }
+
+  .media-body h1 {
+    font-size: 28px !important;
+  }
+
+  h6 {
+    font-size: 13px !important;
+  }
+
+  .card-info {
+    padding: 16px;
+    min-height: 160px;
+  }
+
+  .vector1 {
+    width: 28px;
+    height: 28px;
+  }
+
+  :host ::ng-deep .donut .ct-label {
+    font-size: 18px;
+  }
 }
 
 

@@ -1,96 +1,151 @@
 <!-- Sidebar Header starts -->
-<div class="sidebar-header" *ngIf="config?.layout.menuPosition === 'Side'">
+<div class="sidebar-header" *ngIf="config?.layout.menuPosition === 'Side' || innerWidth < 1200">
   <div class="logo clearfix">
-    <a [routerLink]="['/']" class="logo-text float-left">
+    <a class="logo-text float-left" [routerLink]="['/dashboard/dashboard1']" (click)="onLeafMenuClick()">
       <div class="logo-img">
-        <img [src]="logoUrl" alt="Apex logo"/>
+        <img [src]="config?.layout?.sidebar?.collapsed ? logoUrl : expandedLogoUrl"
+          alt="LITS Procurement and Sourcing Portal"
+          class="sidebar-logo" />
       </div>
-      <span class="text align-middle">APEX</span>
     </a>
-    <a class="nav-toggle d-none d-lg-none d-xl-block" id="sidebarToggle" href="javascript:;"
-      (click)="toggleSidebar()">
-      <i #toggleIcon [ngClass]="{
-        'ft-toggle-left': config.layout.sidebar.collapsed,
-        'ft-toggle-right': !config.layout.sidebar.collapsed
-      }" class="toggle-icon"></i>
-    </a>
-    <a class="nav-close d-block d-lg-block d-xl-none" id="sidebarClose" href="javascript:;" (click)="CloseSidebar()">
+
+    <a class="nav-close d-block d-lg-block d-xl-none" id="sidebarClose" href="javascript:;" (click)="CloseSidebar()" aria-label="Close menu">
       <i class="ft-x"></i>
     </a>
   </div>
+
+  <a class="nav-toggle d-none d-lg-none d-xl-block" id="sidebarToggle" href="javascript:;"
+    *ngIf="config?.layout.menuPosition === 'Side'"
+    (click)="toggleSidebar()"
+    [class.nav-toggle-collapsed]="config.layout.sidebar.collapsed">
+    <span class="toggle-icon">
+      <img [src]="config.layout.sidebar.collapsed ? 'assets/img/sidebar-icons/Open.svg' : 'assets/img/sidebar-icons/Collaps.svg'" alt="Toggle sidebar" />
+    </span>
+  </a>
 </div>
 <!-- Sidebar Header Ends -->
 
 <!-- Sidebar Content starts -->
-<div class="sidebar-content main-menu-content" [perfectScrollbar]  [disabled]="!perfectScrollbarEnable">
+<div class="sidebar-content main-menu-content" [class.collapsed]="config.layout.sidebar.collapsed" [perfectScrollbar] [disabled]="!perfectScrollbarEnable">
   <div class="nav-container">
     <ul class="navigation" appSidebarDropdown>
+
       <!-- First level menu -->
-      <li appSidebarlink *ngFor="let menuItem of menuItems" [parent]="menuItem.title" [path]="menuItem.path" level="{{level + 1}}" [hasSub]="menuItem.class.includes('has-sub') ? true: false"
-        [ngClass]="{'has-sub': menuItem.class.includes('has-sub') ? true: false}"
-        [routerLinkActive]="menuItem.submenu.length != 0 ? 'open' : 'active'" [routerLinkActiveOptions]="{exact: false}">
-        <a appSidebarAnchorToggle *ngIf="menuItem.submenu.length > 0 && !menuItem.isExternalLink">
-          <i [ngClass]="[menuItem.icon]"></i>
-          <span class="menu-title">{{menuItem.title | translate }}</span>
-          <span *ngIf="menuItem.badge && menuItem.badge != '' " [ngClass]="[menuItem.badgeClass]">{{menuItem.badge}}</span>
+      <li appSidebarlink *ngFor="let menuItem of menuItems" [parent]="menuItem.title"
+        [path]="menuItem.path" level="{{ level + 1 }}" [hasSub]="menuItem.submenu?.length > 0"
+        [ngClass]="{ 'has-sub': menuItem.submenu?.length > 0 }"
+        [routerLinkActive]="menuItem.submenu?.length ? '' : 'active'"
+        [routerLinkActiveOptions]="{ exact: false }">
+
+        <!-- CASE 1: HAS SUBMENU (Expanded) -->
+        <a appSidebarAnchorToggle href="javascript:void(0)"
+          *ngIf="menuItem.submenu.length > 0 && !menuItem.isExternalLink && !config.layout.sidebar.collapsed">
+          <i *ngIf="!isSvg(menuItem.icon)" [ngClass]="[menuItem.icon]"></i>
+          <i *ngIf="isSvg(menuItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuItem.icon)"></i>
+          <span class="menu-title">{{ menuItem.title | translate }}</span>
+          <span *ngIf="menuItem.badge && menuItem.badge != ''" [ngClass]="[menuItem.badgeClass]">{{ menuItem.badge }}</span>
         </a>
-        <a appSidebarAnchorToggle routerLink="{{menuItem.path}}"
-          *ngIf="menuItem.submenu.length === 0 && !menuItem.isExternalLink">
-          <i [ngClass]="[menuItem.icon]"></i>
-          <span class="menu-title">{{menuItem.title | translate }}</span>
-          <span *ngIf="menuItem.badge && menuItem.badge != '' " [ngClass]="[menuItem.badgeClass]">{{menuItem.badge}}</span>
+
+        <!-- CASE 1b: HAS SUBMENU (Collapsed flyout via ngbDropdown) -->
+        <div *ngIf="menuItem.submenu.length > 0 && !menuItem.isExternalLink && config.layout.sidebar.collapsed"
+          ngbDropdown container="body" [placement]="tooltipPlacement" #collapsedDd="ngbDropdown" display="dynamic">
+          <a class="collapsed-has-sub" href="javascript:void(0)"
+            ngbDropdownToggle
+            #collapsedTooltip="ngbTooltip"
+            [class.collapsed-trigger-open]="collapsedDd.isOpen()"
+            [class.collapsed-parent-active]="isMenuParentActive(menuItem)"
+            (click)="collapsedTooltip.close()"
+            [ngbTooltip]="collapsedDd.isOpen() ? null : (menuItem.title | translate)"
+            triggers="mouseenter:mouseleave" container="body" [placement]="tooltipPlacement"
+            tooltipClass="sidebar-collapsed-tooltip">
+            <i *ngIf="!isSvg(menuItem.icon)" [ngClass]="[menuItem.icon]"></i>
+            <i *ngIf="isSvg(menuItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuItem.icon)"></i>
+            <span class="submenu-dot"></span>
+          </a>
+
+          <div ngbDropdownMenu class="sidebar-collapsed-menu">
+            <div class="collapsed-menu-header" (click)="$event.stopPropagation()">
+              <span class="collapsed-menu-header-icon">
+                <i *ngIf="!isSvg(menuItem.icon)" [ngClass]="[menuItem.icon]"></i>
+                <i *ngIf="isSvg(menuItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuItem.icon)"></i>
+              </span>
+              <span class="collapsed-menu-header-title">{{ menuItem.title | translate }}</span>
+            </div>
+
+            <div class="collapsed-menu-items">
+              <button type="button" ngbDropdownItem *ngFor="let menuSubItem of menuItem.submenu"
+                [routerLink]="menuSubItem.path"
+                routerLinkActive="active-sub-item"
+                [routerLinkActiveOptions]="{ exact: false }"
+                (click)="collapsedDd.close()"
+                class="collapsed-submenu-item">
+                <span class="collapsed-submenu-item-content">
+                  <span class="collapsed-submenu-icon-wrap">
+                    <i *ngIf="!isSvg(menuSubItem.icon)" [ngClass]="[menuSubItem.icon]" class="collapsed-submenu-icon"></i>
+                    <i *ngIf="isSvg(menuSubItem.icon)" class="sidebar-icon-svg collapsed-submenu-icon" [style.--svg-icon]="getIconMaskUrl(menuSubItem.icon)"></i>
+                  </span>
+                  <span class="collapsed-submenu-label">{{ menuSubItem.title | translate }}</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CASE 2: NO SUBMENU -->
+        <a appSidebarAnchorToggle routerLink="{{ menuItem.path }}" (click)="onLeafMenuClick()"
+          *ngIf="menuItem.submenu.length === 0 && !menuItem.isExternalLink"
+          [ngbTooltip]="config?.layout?.sidebar?.collapsed ? (menuItem.title | translate) : null"
+          triggers="mouseenter:mouseleave" container="body" [placement]="tooltipPlacement" tooltipClass="sidebar-collapsed-tooltip">
+          <i *ngIf="!isSvg(menuItem.icon)" [ngClass]="[menuItem.icon]"></i>
+          <i *ngIf="isSvg(menuItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuItem.icon)"></i>
+          <span class="menu-title" *ngIf="!config.layout.sidebar.collapsed">{{ menuItem.title | translate }}</span>
+          <span *ngIf="menuItem.badge && menuItem.badge != '' && !config.layout.sidebar.collapsed" [ngClass]="[menuItem.badgeClass]">{{ menuItem.badge }}</span>
         </a>
-        <a [href]="[menuItem.path]" target="_blank" *ngIf="menuItem.isExternalLink">
-          <i [ngClass]="[menuItem.icon]"></i>
-          <span class="menu-title">{{menuItem.title | translate }}</span>
-          <span *ngIf="menuItem.badge && menuItem.badge != '' " [ngClass]="[menuItem.badgeClass]">{{menuItem.badge}}</span>
+
+        <!-- CASE 3: EXTERNAL LINK -->
+        <a [href]="[menuItem.path]" target="_blank" *ngIf="menuItem.isExternalLink"
+          [ngbTooltip]="config?.layout?.sidebar?.collapsed ? (menuItem.title | translate) : null"
+          triggers="mouseenter:mouseleave" container="body" [placement]="tooltipPlacement" tooltipClass="sidebar-collapsed-tooltip">
+          <i *ngIf="!isSvg(menuItem.icon)" [ngClass]="[menuItem.icon]"></i>
+          <i *ngIf="isSvg(menuItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuItem.icon)"></i>
+          <span class="menu-title" *ngIf="!config.layout.sidebar.collapsed">{{ menuItem.title | translate }}</span>
+          <span *ngIf="menuItem.badge && menuItem.badge != '' && !config.layout.sidebar.collapsed" [ngClass]="[menuItem.badgeClass]">{{ menuItem.badge }}</span>
         </a>
-         <!-- Second level menu -->
-        <ul appSidebarDropdown class="menu-content" *ngIf="menuItem.submenu.length > 0 ">
-          <li appSidebarlink *ngFor="let menuSubItem of menuItem.submenu" [parent]="menuItem.title" [hasSub]="menuSubItem.class.includes('has-sub') ? true: false"
-          [path]="menuSubItem.path" level="{{level + 2}}" [ngClass]="{'has-sub': menuSubItem.class.includes('has-sub') ? true: false}"
+
+        <!-- SECOND LEVEL MENU (only when NOT collapsed) -->
+        <ul appSidebarDropdown class="menu-content"
+          *ngIf="menuItem.submenu.length > 0 && !config.layout.sidebar.collapsed">
+          <li appSidebarlink *ngFor="let menuSubItem of menuItem.submenu" [parent]="menuItem.title"
+            [hasSub]="menuSubItem.submenu?.length > 0 || menuSubItem.class.includes('has-sub')" [path]="menuSubItem.path"
+            level="{{ level + 2 }}" [ngClass]="{ 'has-sub': menuSubItem.submenu?.length > 0 || menuSubItem.class.includes('has-sub') }"
             [routerLinkActive]="menuSubItem.submenu.length != 0 ? 'open' : 'active'">
-            <a appSidebarAnchorToggle *ngIf="menuSubItem.submenu.length > 0 && !menuSubItem.isExternalLink">
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <span class="menu-title">{{menuSubItem.title | translate }}</span>
-              <span *ngIf="menuSubItem.badge && menuSubItem.badge != '' " [ngClass]="[menuSubItem.badgeClass]">{{menuSubItem.badge}}</span>
+
+            <a appSidebarAnchorToggle href="javascript:void(0)" *ngIf="menuSubItem.submenu.length > 0 && !menuSubItem.isExternalLink">
+              <i *ngIf="!isSvg(menuSubItem.icon) && menuSubItem.icon" [ngClass]="[menuSubItem.icon]"></i>
+              <i *ngIf="isSvg(menuSubItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuSubItem.icon)"></i>
+              <span class="menu-title">{{ menuSubItem.title | translate }}</span>
+              <span *ngIf="menuSubItem.badge && menuSubItem.badge != ''" [ngClass]="[menuSubItem.badgeClass]">{{ menuSubItem.badge }}</span>
             </a>
-            <a appSidebarAnchorToggle routerLink="{{menuSubItem.path}}"
+
+            <a appSidebarAnchorToggle routerLink="{{ menuSubItem.path }}" (click)="onLeafMenuClick()"
               *ngIf="menuSubItem.submenu.length === 0 && !menuSubItem.isExternalLink">
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <span class="menu-title">{{menuSubItem.title | translate }}</span>
-              <span *ngIf="menuSubItem.badge && menuSubItem.badge != '' " [ngClass]="[menuSubItem.badgeClass]">{{menuSubItem.badge}}</span>
+              <i *ngIf="!isSvg(menuSubItem.icon) && menuSubItem.icon" [ngClass]="[menuSubItem.icon]"></i>
+              <i *ngIf="isSvg(menuSubItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuSubItem.icon)"></i>
+              <span class="menu-title">{{ menuSubItem.title | translate }}</span>
+              <span *ngIf="menuSubItem.badge && menuSubItem.badge != ''" [ngClass]="[menuSubItem.badgeClass]">{{ menuSubItem.badge }}</span>
             </a>
-            <a routerLink="{{menuSubItem.path}}" target="_blank" *ngIf="menuSubItem.isExternalLink">
-              <i [ngClass]="[menuSubItem.icon]"></i>
-              <span class="menu-title">{{menuSubItem.title | translate }}</span>
-              <span *ngIf="menuSubItem.badge && menuSubItem.badge != '' " [ngClass]="[menuSubItem.badgeClass]">{{menuSubItem.badge}}</span>
+
+            <a routerLink="{{ menuSubItem.path }}" target="_blank" *ngIf="menuSubItem.isExternalLink">
+              <i *ngIf="!isSvg(menuSubItem.icon) && menuSubItem.icon" [ngClass]="[menuSubItem.icon]"></i>
+              <i *ngIf="isSvg(menuSubItem.icon)" class="sidebar-icon-svg" [style.--svg-icon]="getIconMaskUrl(menuSubItem.icon)"></i>
+              <span class="menu-title">{{ menuSubItem.title | translate }}</span>
+              <span *ngIf="menuSubItem.badge && menuSubItem.badge != ''" [ngClass]="[menuSubItem.badgeClass]">{{ menuSubItem.badge }}</span>
             </a>
-            <!-- Third level menu -->
-            <ul appSidebarDropdown class="menu-content" *ngIf="menuSubItem.submenu.length > 0">
-              <li appSidebarlink *ngFor="let menuSubsubItem of menuSubItem.submenu" [parent]="menuItem.title" [hasSub]="false"
-              [path]="menuSubsubItem.path" level="{{level + 3}}" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
-                [ngClass]="config.layout.menuPosition === 'Side' ? menuSubsubItem.class : ''">
-                <a appSidebarAnchorToggle routerLink="{{menuSubsubItem.path}}"
-                  *ngIf="!menuSubsubItem.isExternalLink; else externalSubSubLinkBlock">
-                  <i [ngClass]="[menuSubsubItem.icon]"></i>
-                  <span class="menu-title">{{menuSubsubItem.title | translate }}</span>
-                  <span *ngIf="menuSubsubItem.badge && menuSubsubItem.badge != '' "
-                    [ngClass]="[menuSubsubItem.badgeClass]">{{menuSubsubItem.badge}}</span>
-                </a>
-                <ng-template #externalSubSubLinkBlock>
-                  <a routerLink="{{menuSubsubItem.path}}" target="_blank">
-                    <i [ngClass]="[menuSubsubItem.icon]"></i>
-                    <span class="menu-title">{{menuSubsubItem.title | translate }}</span>
-                    <span *ngIf="menuSubsubItem.badge && menuSubsubItem.badge != '' "
-                      [ngClass]="[menuSubsubItem.badgeClass]">{{menuSubsubItem.badge}}</span>
-                  </a>
-                </ng-template>
-              </li>
-            </ul>
           </li>
         </ul>
+
       </li>
+
     </ul>
   </div>
 </div>

@@ -1,13 +1,15 @@
 <section class="submit-bid-page">
   <div class="container-fluid">
 
-    <div class="col-6 gap-2 d-flex align-items-center">
-      <button class="btn btn-outline-secondary rounded-circle app-back-btn" (click)="goBacktoPOList()"
-        style="position: sticky; width: 40px; height: 40px; display: flex ; align-items: center; justify-content: center;">
-        <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
-      </button>
+    <div class="row">
+      <div class="col-12 d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary rounded-circle app-back-btn flex-shrink-0" (click)="goBacktoPOList()"
+          style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
+        </button>
 
-      <h1 class="mb-0">Purchase Order Details</h1>
+        <h1 class="mb-0 po-details-title">Purchase Order Details</h1>
+      </div>
     </div>
 
 
@@ -83,10 +85,10 @@
 
       <!-- PO Info -->
       <div class="card shadow-sm mb-3">
-        <div class="card-body" style="border: 0.5px solid #53bd53; padding: 1rem; border-radius: 8px;">
-          <div class="d-flex justify-content-between align-items-start mb-2">
+        <div class="card-body po-info-card-body">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
 
-            <h5 class="mt-2 fw-bold">
+            <h5 class="mb-0 fw-bold">
               Purchase Order Details
             </h5>
 
@@ -105,47 +107,47 @@
           </div>
 
           <div class="row">
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">PO No.</label>
               <input class="form-control form-control-sm" [value]="poDetails?.purchaseOrderNo" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Requisition No</label>
               <input class="form-control form-control-sm" [value]="poDetails?.requisitionNo || '-'" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">RFQ No</label>
               <input class="form-control form-control-sm" [value]="poDetails?.rfqNo || '-'" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Status</label>
               <input class="form-control form-control-sm" [value]="poDetails?.requestStatus" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Date</label>
               <input class="form-control form-control-sm" [value]="poDetails?.createdDate | date:'yyyy-MM-dd'" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Location Code</label>
               <input class="form-control form-control-sm" [value]="poDetails?.locationCode" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To Country</label>
               <input class="form-control form-control-sm" [value]="poDetails?.shipToCountry" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To City</label>
               <input class="form-control form-control-sm" [value]="poDetails?.shipToCity" disabled>
             </div>
 
-            <div class="col-lg-4 col-md-6 mb-3">
+            <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To PostCode</label>
               <input class="form-control form-control-sm" [value]="poDetails?.shipToPostCode" disabled>
             </div>
@@ -161,19 +163,21 @@
 
       <div class="expand-wrapper" [ngClass]="{ 'expanded': itemsExpanded }">
         <div class="table-card table-card--items">
-          <div class="table__row table__row--head table__row--items">
-            <div>ITEM</div>
-            <div>DESCRIPTION</div>
-            <div class="text-center">QTY</div>
-            <div class="text-end">AMOUNT</div>
-          </div>
+          <div class="table-inner table-inner--items">
+            <div class="table__row table__row--head table__row--items">
+              <div>ITEM</div>
+              <div>DESCRIPTION</div>
+              <div class="text-center">QTY</div>
+              <div class="text-end">AMOUNT</div>
+            </div>
 
-          <div class="table-scroll table-scroll--items">
-            <div class="table__row table__row--items" *ngFor="let item of poDetails?.items">
-              <div><span class="item-title">{{ item.itemName }}</span></div>
-              <div class="small table-cell-description">{{ item.itemDescription }}</div>
-              <div class="text-center mono">{{ item.quantity }}</div>
-              <div class="text-end mono fw-semibold">{{ item.amount | number:'1.2-2' }}</div>
+            <div class="table-scroll table-scroll--items">
+              <div class="table__row table__row--items" *ngFor="let item of poDetails?.items">
+                <div><span class="item-title">{{ item.itemName }}</span></div>
+                <div class="small table-cell-description">{{ item.itemDescription }}</div>
+                <div class="text-center mono">{{ item.quantity }}</div>
+                <div class="text-end mono fw-semibold">{{ item.amount | number:'1.2-2' }}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -186,42 +190,42 @@
 
     <div *ngIf="selectedTab === 'shipment-details'">
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="poDetails?.items ?? []" [columnMode]="'force'"
-        [headerHeight]="50" [footerHeight]="50" rowHeight="50" [limit]="10" [scrollbarH]="true"
+        [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true"
         [loadingIndicator]="loading">
 
-        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="70">
+        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="75" [minWidth]="65">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span>{{ rowIndex + 1 }}</span>
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="Purchase Order No" prop="purchaseOrderNo" [sortable]="false">
+        <ngx-datatable-column name="Purchase Order No" prop="purchaseOrderNo" [sortable]="false" [width]="155" [minWidth]="140">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ poDetails?.purchaseOrderNo || '-' }}
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="Purchase Request No" prop="requisitionNo" [sortable]="false">
+        <ngx-datatable-column name="Purchase Request No" prop="requisitionNo" [sortable]="false" [width]="165" [minWidth]="150">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ poDetails?.requisitionNo ?? poDetails?.prNo ?? '-' }}
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="RFQ No" prop="rfqNo" [sortable]="false">
+        <ngx-datatable-column name="RFQ No" prop="rfqNo" [sortable]="false" [width]="135" [minWidth]="120">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ poDetails?.rfqNo ?? poDetails?.rfqNumber ?? '-' }}
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="Item Name" prop="itemName" [sortable]="false"></ngx-datatable-column>
+        <ngx-datatable-column name="Item Name" prop="itemName" [sortable]="false" [width]="160" [minWidth]="140"></ngx-datatable-column>
 
-        <ngx-datatable-column name="Ordered Qty" prop="quantity" [sortable]="false" [width]="110">
+        <ngx-datatable-column name="Ordered Qty" prop="quantity" [sortable]="false" [width]="120" [minWidth]="110">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ row.quantity ?? row.orderedQuantity ?? row.qty ?? 0 }}
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="Action" [sortable]="false" [width]="90">
+        <ngx-datatable-column name="Action" [sortable]="false" [width]="120" [minWidth]="115">
           <ng-template let-row="row" ngx-datatable-cell-template>
             <button class="btn btn-sm csm-remarks-btn d-inline-flex align-items-center gap-1"
               (click)="openShipmentLineDetail(row)">
@@ -239,22 +243,22 @@
         <button class="btn btn-primary" (click)="requestForPayment()"><i class="ft-file-text me-1"></i>Request for Payment</button>
       </div> -->
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="grnList" [columnMode]="'force'" [headerHeight]="50"
-        [footerHeight]="50" rowHeight="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
-        <ngx-datatable-column name="Sr. No." [sortable]="false">
+        [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
+        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="75" [minWidth]="65">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span>{{ rowIndex + 1 }}</span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Receiver" prop="receiverName" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false">
+        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
+        <ngx-datatable-column name="Receiver" prop="receiverName" [sortable]="false" [width]="160" [minWidth]="140"></ngx-datatable-column>
+        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false" [width]="145" [minWidth]="135">
           <ng-template ngx-datatable-cell-template let-value="value">
             <span class="status-pill" [ngClass]="mapStatusKey(value)">
               {{ value }}
             </span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Action" [sortable]="false">
+        <ngx-datatable-column name="Action" [sortable]="false" [width]="120" [minWidth]="115">
           <ng-template let-row="row" ngx-datatable-cell-template>
             <button class="btn btn-sm csm-remarks-btn d-inline-flex align-items-center gap-1"
               (click)="openGrnDetail(row)">
@@ -268,27 +272,27 @@
 
     <div *ngIf="selectedTab === 'invoice-details'">
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="invoiceList" [columnMode]="'force'" [headerHeight]="50"
-        [footerHeight]="50" rowHeight="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
-        <ngx-datatable-column name="Sr. No." [sortable]="false">
+        [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
+        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="75" [minWidth]="65">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span>{{ rowIndex + 1 }}</span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Invoice No" prop="invoiceNo" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Invoice Date" prop="invoiceDate" [sortable]="false">
+        <ngx-datatable-column name="Invoice No" prop="invoiceNo" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
+        <ngx-datatable-column name="Invoice Date" prop="invoiceDate" [sortable]="false" [width]="135" [minWidth]="125">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ row.invoiceDate | date:'yyyy-MM-dd' }}
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false">
+        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
+        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false" [width]="145" [minWidth]="135">
           <ng-template ngx-datatable-cell-template let-value="value">
             <span class="status-pill" [ngClass]="mapStatusKey(value)">
               {{ value }}
             </span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Action" [sortable]="false">
+        <ngx-datatable-column name="Action" [sortable]="false" [width]="120" [minWidth]="115">
           <ng-template let-row="row" ngx-datatable-cell-template>
             <button class="btn btn-sm csm-remarks-btn d-inline-flex align-items-center gap-1"
               (click)="openInvoiceDetail(row)">
@@ -302,28 +306,28 @@
 
     <div *ngIf="selectedTab === 'returns-details'">
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="returnsList" [columnMode]="'force'" [headerHeight]="50"
-        [footerHeight]="50" rowHeight="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
-        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="70">
+        [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
+        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="75" [minWidth]="65">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span>{{ rowIndex + 1 }}</span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Return No" prop="returnNumber" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Return Date" prop="returnDate" [sortable]="false">
+        <ngx-datatable-column name="Return No" prop="returnNumber" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
+        <ngx-datatable-column name="Return Date" prop="returnDate" [sortable]="false" [width]="135" [minWidth]="125">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ row.returnDate | date:'yyyy-MM-dd' }}
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Return Type" prop="returnType" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Receiver" prop="receiverName" [sortable]="false"></ngx-datatable-column>
-        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false">
+        <ngx-datatable-column name="Return Type" prop="returnType" [sortable]="false" [width]="140" [minWidth]="130"></ngx-datatable-column>
+        <ngx-datatable-column name="Receiver" prop="receiverName" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
+        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false" [width]="145" [minWidth]="135">
           <ng-template ngx-datatable-cell-template let-value="value">
             <span class="status-pill" [ngClass]="mapStatusKey(value)">
               {{ value || '-' }}
             </span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Action" [sortable]="false" [width]="90">
+        <ngx-datatable-column name="Action" [sortable]="false" [width]="120" [minWidth]="115">
           <ng-template let-row="row" ngx-datatable-cell-template>
             <button class="btn btn-sm csm-remarks-btn d-inline-flex align-items-center gap-1"
               (click)="openReturnDetail(row)">
@@ -356,7 +360,8 @@
       <app-return-details #returnDetailComp *ngIf="selectedReturnId" [returnId]="selectedReturnId" [poId]="poId"
         [inModal]="true" (stateChange)="onReturnStateChange($event)"></app-return-details>
     </div>
-    <div class="modal-footer modal-footer-soft">
+    <div class="modal-footer modal-footer-soft"
+      *ngIf="(selectedShipmentId && !modalShipmentReadyForPosting) || selectedPoLineId || selectedInvoicePoId">
       <ng-container *ngIf="selectedShipmentId && !modalShipmentReadyForPosting">
         <button *ngIf="modalShipmentIsEdit" class="btn modal-action-btn modal-cancel-shipment-btn"
           (click)="cancelShipmentFromModal()">

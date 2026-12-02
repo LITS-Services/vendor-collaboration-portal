@@ -342,18 +342,23 @@ h1{
 }
 .card{
   border: 1px solid #BDE2CD !important;
-  border-radius: 20px !important;
+  border-radius: 16px !important;
     box-shadow: none;
 
 }
 .card-info {
   position: relative;
-  border-radius: 15px; /* Rounded corners for the card */
+  border-radius: 16px; /* Rounded corners for the card */
   // background-color: #249D57;
   padding: 20px;
   color: white;
   overflow: hidden;
-  height: 180px !important;
+  min-height: 180px;
+  height: auto;
+
+  .card-title {
+    padding-right: 48px;
+  }
   // &::before {
   //   content: "";
   //   position: absolute;

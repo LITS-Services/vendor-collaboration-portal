@@ -44,9 +44,8 @@
 
 .card {
   width: 100%;
+  max-width: 520px;
   padding: 25px;
-  width: 600px;
-  /* Adjust this width as needed */
   margin: 0 auto;
   background: transparent;
   /* Slight transparency to show the background */
@@ -330,38 +329,57 @@ p {
   border: 1px solid #8f8f8f;
 }
 
-/* Hide left half on small screens and center card */
-@media screen and (max-width: 1025px) {
-  .bg-image {
-    display: none;
+.auth-right-pane {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.mobile-brand-header {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.mobile-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #249D57 0%, #187741 100%);
+  box-shadow: 0 6px 16px rgba(36, 157, 87, 0.22);
+}
+
+.mobile-brand-logo {
+  width: 135px;
+  max-width: 100%;
+  height: auto;
+  max-height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .auth-right-pane {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .auth-right-pane {
+    padding: 20px 12px;
   }
 
-  .features {
-    display: none;
+  .mobile-brand-pill {
+    padding: 8px 18px;
+    border-radius: 12px;
   }
 
-  .icon-img {
-    display: none;
-  }
-
-  .icon-container1 {
-    display: none;
-  }
-
-  .vendor-title {
-    font-size: 27px !important;
-    padding: 1em 0;
-  }
-
-  // .icon-container{
-  //   display: none;
-  // }
-
-  .col-md-6 {
-    flex: 0 0 100%;
-    max-width: 100%;
-    justify-content: center;
-    align-items: center;
+  .mobile-brand-logo {
+    width: 120px;
+    max-height: 46px;
   }
 }
 
@@ -369,8 +387,6 @@ p {
   .ms-btn {
     width: 100%;
   }
-
-  .fp {}
 }
 
 

@@ -20,89 +20,95 @@
                 </div>
               </div> -->
 
-              <div class="row justify-content-center mt-4">
-            <div class="col-lg-5 col-md-5 col-sm-10 col-xs-12 border">
-            
-              <div class="row">
-                <h3 class="text-bold text-center">Statement of Account</h3>
-                 <!-- <i class="ft-file"></i> -->
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>From Date</label>
-                    <input type="date"  class="form-control" />
+              <div class="row justify-content-center g-3 mt-3">
+            <div class="col-12 col-md-10 col-lg-5">
+              <div class="report-card">
+                <div class="row g-2 w-100">
+                  <div class="col-12">
+                    <h3 class="text-bold text-center mb-3">Statement of Account</h3>
                   </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>To Date</label>
-                    <input type="date" class="form-control" />
+                   <!-- <i class="ft-file"></i> -->
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>From Date</label>
+                      <input type="date"  class="form-control" />
+                    </div>
                   </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>To Date</label>
+                      <input type="date" class="form-control" />
+                    </div>
+                  </div>
+                  <div class="col-12 justify-content-center d-flex">
+                    <button class="btn btn-primary report-btn mt-3"><i class="ft-file me-2"></i><span>Generate Statement</span></button>
+                  </div>
+                  
                 </div>
-                <div class="col-md-12 justify-content-center d-flex">
-                  <button class="btn btn-primary report-btn mt-3"><i class="ft-file me-2"></i><span>Generate Statement</span></button>
-                </div>
-                
               </div>
             </div>
-            <div class="col-lg-5 col-md-5 col-sm-10 col-xs-12 border">
+            <div class="col-12 col-md-10 col-lg-5">
+              <div class="report-card">
+                <div class="row g-2 w-100">
+                  <div class="col-12">
+                    <h3 class="text-bold text-center mb-3">Aging</h3>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>Aging as of</label>
+                      <input type="date"  class="form-control" />
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>Balance as of</label>
+                      <input type="date"  class="form-control" />
+                    </div>
+                  </div>
+                  
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>Criteria</label>
+                    <select name="" id="" class="form-select">
+                      <!-- <option value="null">Select Criteria</option> -->
+                      <option value="1">Transaction Date</option>
+                      <option value="1">Due Date</option>
+                      <option value="1">Document Date</option>
+                    </select>
+                    </div>
+                  </div>
 
-              <div class="row">
-                <h3 class="text-bold text-center">Aging</h3>
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>Aging as of</label>
-                    <input type="date"  class="form-control" />
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>Aging Period Definition</label>
+                    <select name="" id="" class="form-select">
+                      <!-- <option value="null">Select Criteria</option> -->
+                      <option value="1">120 to 240 Days</option>
+                      <option value="1">60 to 120 Days</option>
+                      <option value="1">45 to 60 Days</option>
+                      <option value="1">30 to 45 Days</option>
+                      <option value="1">Audit Aging </option>
+                      <option value="1">Audit Aging Period</option>
+                    </select>
+                    </div>
                   </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>Balance as of</label>
-                    <input type="date"  class="form-control" />
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>Criteria</label>
-                  <select name="" id="" class="form-select">
-                    <!-- <option value="null">Select Criteria</option> -->
-                    <option value="1">Transaction Date</option>
-                    <option value="1">Due Date</option>
-                    <option value="1">Document Date</option>
-                  </select>
-                  </div>
-                </div>
 
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>Aging Period Definition</label>
-                  <select name="" id="" class="form-select">
-                    <!-- <option value="null">Select Criteria</option> -->
-                    <option value="1">120 to 240 Days</option>
-                    <option value="1">60 to 120 Days</option>
-                    <option value="1">45 to 60 Days</option>
-                    <option value="1">30 to 45 Days</option>
-                    <option value="1">Audit Aging </option>
-                    <option value="1">Audit Aging Period</option>
-                  </select>
+                  <div class="col-12 col-sm-6">
+                    <div class="form-group mb-2">
+                      <label>Currency</label>
+                    <select name="" id="" class="form-select">
+                      <!-- <option value="null">Select Currency</option> -->
+                      <option value="1">Accounting Currency</option>
+                      <option value="1">Reporting Currency</option>
+                    </select>
+                    </div>
                   </div>
-                </div>
-
-                <div class="col-md-6">
-                  <div class="form-group mb-2">
-                    <label>Currency</label>
-                  <select name="" id="" class="form-select">
-                    <!-- <option value="null">Select Currency</option> -->
-                    <option value="1">Accounting Currency</option>
-                    <option value="1">Reporting Currency</option>
-                  </select>
+            
+                  <div class="col-12 justify-content-center d-flex">
+                    <button class="btn btn-primary report-btn mt-3"><i class="ft-file me-2"></i><span>Generate Aging Period</span></button>
                   </div>
+                  
                 </div>
-          
-                <div class="col-md-12 justify-content-center d-flex">
-                  <button class="btn btn-primary report-btn mt-3"><i class="ft-file me-2"></i><span>Generate Aging Period</span></button>
-                </div>
-                
               </div>
             </div>
              

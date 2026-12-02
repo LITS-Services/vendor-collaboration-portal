@@ -158,7 +158,34 @@ export class BidsWinLossComponent implements OnInit {
           </div>
         `;
       }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 210 },
+          legend: {
+            position: 'bottom',
+            horizontalAlign: 'center',
+            fontSize: '11px',
+            itemMargin: { horizontal: 6, vertical: 2 }
+          },
+          xaxis: {
+            labels: {
+              rotate: -45,
+              rotateAlways: false,
+              hideOverlappingLabels: true,
+              style: { colors: '#8B9B93', fontSize: '10px' }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: { colors: '#8B9B93', fontSize: '10px' }
+            }
+          }
+        }
+      }
+    ]
   };
 
   // Exhibit 1.2: Bid Outcome Distribution
@@ -188,7 +215,41 @@ export class BidsWinLossComponent implements OnInit {
           }
         }
       }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 210 },
+          legend: {
+            position: 'bottom',
+            horizontalAlign: 'center',
+            fontSize: '10.5px',
+            itemMargin: { horizontal: 6, vertical: 2 }
+          },
+          plotOptions: {
+            pie: {
+              donut: {
+                size: '62%',
+                labels: {
+                  show: true,
+                  name: { show: true, fontSize: '10.5px', fontWeight: 700, color: '#334155' },
+                  value: { show: true, fontSize: '15px', fontWeight: 800, color: '#0f172a' },
+                  total: {
+                    show: true,
+                    label: 'Total Quotes',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    color: '#0f172a',
+                    formatter: () => `${this.summary?.totalBidsReceived ?? 0}`
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
   };
 
   constructor(

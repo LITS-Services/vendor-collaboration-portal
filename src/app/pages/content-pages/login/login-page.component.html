@@ -46,15 +46,13 @@
         </div>
       </div>
 
-      <div class="row my-3">
-        <div class="col-6">
-          <div class="checkbox">
-            <input type="checkbox" formControlName="rememberMe" class="form-control" id="rememberMe"
-              (change)="rememberMe()">
-            <label for="rememberMe"><span class="mb-3 font-weight-normal">Remember me</span></label>
-          </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3">
+        <div class="checkbox mb-0">
+          <input type="checkbox" formControlName="rememberMe" class="form-control" id="rememberMe"
+            (change)="rememberMe()">
+          <label for="rememberMe"><span class="font-weight-normal">Remember me</span></label>
         </div>
-        <div class="col-6 text-end">
+        <div>
           <a (click)="forgotpassword()" [routerLink]="['/pages/forgotpassword']" [ngClass]="'link'">Forgot password?</a>
         </div>
       </div>

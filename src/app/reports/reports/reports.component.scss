@@ -1,10 +1,11 @@
-.border {
+.report-card {
     position: relative;
     overflow: hidden;
     border: 1px solid black;
     border-radius: 5px;
     min-height: 500px;
-    margin: 2rem;
+    height: 100%;
+    padding: 2rem 1.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,7 +13,7 @@
 }
 
 /* Pseudo-element for animated background */
-.border::before {
+.report-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -25,12 +26,12 @@
 }
 
 /* Slide-in effect on hover */
-.border:hover::before {
+.report-card:hover::before {
     left: 0;
 }
 
 /* Ensure content appears above the background */
-.border > * {
+.report-card > * {
     position: relative;
     z-index: 1;
 }
@@ -60,5 +61,25 @@
         font-size: 16px;
         display: inline-block;
         margin-right: 8px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .report-card {
+        min-height: auto;
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .report-btn {
+        min-width: 0;
+        width: 100%;
+        max-width: 260px;
+        padding: 10px 16px !important;
     }
 }

@@ -219,7 +219,9 @@
   }
 
   .datatable-pager {
-    text-align: center !important;
+    width: 100%;
+    text-align: right !important;
+    justify-content: flex-end !important;
     margin: 0 !important;
   }
 }

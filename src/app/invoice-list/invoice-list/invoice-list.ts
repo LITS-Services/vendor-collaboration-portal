@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
 import { AuthService } from 'app/shared/auth/auth.service';
 import { InvoiceQuery, PurchaseOrderService } from 'app/shared/services/purchase-order.service';
@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './invoice-list.scss',
   standalone: false
 })
-export class InvoiceList implements OnInit {
+export class InvoiceList implements OnInit, OnDestroy {
   @ViewChild('datatable', { static: false }) datatable!: DatatableComponent;
   invoices: any[] = [];
   selectedStatus: string = '';
@@ -19,6 +19,7 @@ export class InvoiceList implements OnInit {
   totalItems: number = 0;
   loading: boolean = false;
   datatableVisible: boolean = true;
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
 
   query: InvoiceQuery = {
     currentPage: 1,
@@ -39,6 +40,24 @@ export class InvoiceList implements OnInit {
   ngOnInit(): void {
     //this.loadInvoices();
     this.cdr.detectChanges();
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (this.resizeTimer) {
+      clearTimeout(this.resizeTimer);
+    }
+    this.resizeTimer = setTimeout(() => {
+      this.datatable?.recalculate();
+      this.cdr.markForCheck();
+    }, 150);
+  }
+
+  ngOnDestroy(): void {
+    if (this.resizeTimer) {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = null;
+    }
   }
 
   onAutoResize(): void {

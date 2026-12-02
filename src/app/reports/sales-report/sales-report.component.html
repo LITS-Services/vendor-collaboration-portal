@@ -3,15 +3,15 @@
     <div class="col-12">
 
       <!-- Header with Go Back Title & Action Controls -->
-      <div class="row mb-3 align-items-center">
-        <div class="col-auto d-flex align-items-center gap-2">
-          <button class="btn btn-outline-secondary rounded-circle" (click)="goBack()"
-            style="position: sticky; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+      <div class="row mb-3 align-items-center g-2">
+        <div class="col-12 col-lg-auto d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary rounded-circle flex-shrink-0" (click)="goBack()"
+            style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
           </button>
           <h1 class="mb-0">Sales Report</h1>
         </div>
-        <div class="col ms-auto d-flex align-items-center justify-content-end table-toolbar flex-wrap no-print">
+        <div class="col-12 col-lg ms-lg-auto d-flex align-items-center justify-content-start justify-content-lg-end table-toolbar flex-wrap gap-1 no-print">
           <!-- Filter -->
           <div class="toolbar-item">
             <button type="button" class="toolbar-action-btn" [class.active-action]="showFilterBar"
@@ -60,35 +60,35 @@
       <div *ngIf="showFilterBar" class="card filter-card mb-2 no-print">
         <div class="card-body py-2 px-3">
           <div class="row g-2 align-items-end">
-            <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2">
               <label class="filter-param-label">Reporting Period</label>
               <select class="form-control custom-input" [(ngModel)]="selectedPreset" (change)="selectedPreset !== 'Custom' && applyFilters()">
                 <option *ngFor="let p of presets" [value]="p.value">{{ p.label }}</option>
               </select>
             </div>
-            <div class="col-xl-2 col-md-4 col-sm-6" *ngIf="selectedPreset === 'Custom'">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2" *ngIf="selectedPreset === 'Custom'">
               <label class="filter-param-label">From Date</label>
               <input type="date" class="form-control custom-input" [(ngModel)]="customFromDate" />
             </div>
-            <div class="col-xl-2 col-md-4 col-sm-6" *ngIf="selectedPreset === 'Custom'">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2" *ngIf="selectedPreset === 'Custom'">
               <label class="filter-param-label">To Date</label>
               <input type="date" class="form-control custom-input" [(ngModel)]="customToDate" />
             </div>
-            <div class="col-xl-2 col-md-4 col-sm-6" *ngIf="metadata.vendors && metadata.vendors.length > 1">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2" *ngIf="metadata.vendors && metadata.vendors.length > 1">
               <label class="filter-param-label">Vendor</label>
               <select class="form-control custom-input" [(ngModel)]="selectedVendor">
                 <option value="">All Vendors</option>
                 <option *ngFor="let v of metadata.vendors" [value]="v.value">{{ v.label }}</option>
               </select>
             </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2">
               <label class="filter-param-label">PO Status</label>
               <select class="form-control custom-input" [(ngModel)]="selectedPoStatus">
                 <option value="">All PO Statuses</option>
                 <option *ngFor="let s of metadata.poStatuses" [value]="s.value">{{ s.label }}</option>
               </select>
             </div>
-            <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="col-12 col-sm-6 col-md-4 col-xl-2">
               <label class="filter-param-label">Currency</label>
               <select class="form-control custom-input" [(ngModel)]="selectedCurrency">
                 <option value="">All (SAR)</option>
@@ -142,7 +142,8 @@
                 [dataLabels]="salesTrendChart.dataLabels" [stroke]="salesTrendChart.stroke"
                 [fill]="salesTrendChart.fill" [colors]="salesTrendChart.colors"
                 [grid]="salesTrendChart.grid" [tooltip]="salesTrendChart.tooltip"
-                [legend]="salesTrendChart.legend" [markers]="salesTrendChart.markers">
+                [legend]="salesTrendChart.legend" [markers]="salesTrendChart.markers"
+                [responsive]="salesTrendChart.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !salesTrendChart.series?.length" class="chart-empty-placeholder">
                 No sales records found for this period.
@@ -192,7 +193,8 @@
                 [xaxis]="paymentAnalysisChart.xaxis" [yaxis]="paymentAnalysisChart.yaxis"
                 [colors]="paymentAnalysisChart.colors" [plotOptions]="paymentAnalysisChart.plotOptions"
                 [grid]="paymentAnalysisChart.grid" [legend]="paymentAnalysisChart.legend"
-                [tooltip]="paymentAnalysisChart.tooltip" [dataLabels]="paymentAnalysisChart.dataLabels">
+                [tooltip]="paymentAnalysisChart.tooltip" [dataLabels]="paymentAnalysisChart.dataLabels"
+                [responsive]="paymentAnalysisChart.responsive">
               </apx-chart>
               <div *ngIf="!loadingCharts && !paymentAnalysisChart.series?.length" class="chart-empty-placeholder">
                 No payment breakdown data.
@@ -232,7 +234,7 @@
               </ul>
 
               <!-- Search and Page Size on Right -->
-              <div class="d-flex align-items-center gap-2">
+              <div class="d-flex align-items-center gap-2 ledger-search-wrap">
                 <div class="ledger-search-box">
                   <i class="ft-search"></i>
                   <input

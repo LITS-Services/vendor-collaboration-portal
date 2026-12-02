@@ -1,5 +1,5 @@
 import {
-  Directive, HostBinding, Inject, Input, OnInit, OnDestroy, Output, EventEmitter, AfterViewInit
+  Directive, HostBinding, Inject, Input, OnInit, OnDestroy, ChangeDetectorRef
 } from '@angular/core';
 import { SidebarDirective } from "./sidebar.directive";
 
@@ -55,7 +55,8 @@ export class SidebarLinkDirective implements OnInit, OnDestroy {
   protected sideNav: SidebarDirective;
 
   public constructor(
-    @Inject(SidebarDirective) sideNav: SidebarDirective) {
+    @Inject(SidebarDirective) sideNav: SidebarDirective,
+    private cdr: ChangeDetectorRef) {
     this.sideNav = sideNav;
   }
 
@@ -75,5 +76,6 @@ export class SidebarLinkDirective implements OnInit, OnDestroy {
     if (!this.open && this.level.toString() === "1" && this.hasSub) {
       this.sidebarGroupActive = false;
     }
+    this.cdr.markForCheck();
   }
 }

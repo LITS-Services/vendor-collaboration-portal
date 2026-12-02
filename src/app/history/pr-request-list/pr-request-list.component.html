@@ -10,11 +10,11 @@
             </div>
 
             <ngx-datatable class="bootstrap core-bootstrap" [rows]="rfqData"
-            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [columns]="columns"
+            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
             rowHeight="50" [limit]="15" [scrollbarH]="true" [loadingIndicator]="loading"
             [selected]="chkBoxSelected" [swapColumns]="false" [selectionType]="SelectionType.checkbox"
             (sort)="onSort($event)" (select)="customChkboxOnSelect($event)">
-            <ngx-datatable-column [width]="50" [sortable]="false" [canAutoResize]="false"
+            <ngx-datatable-column [width]="50" [minWidth]="50" [sortable]="false" [canAutoResize]="false"
                 [draggable]="false" [resizeable]="false">
                 <ng-template ngx-datatable-header-template>
                     <div class="custom-control">
@@ -31,37 +31,37 @@
                     </div>
                 </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column name="Sr. No." [resizeable]="false">
+            <ngx-datatable-column name="Sr. No." [resizeable]="false" [width]="75" [minWidth]="70">
                 <ng-template let-rowIndex="rowIndex" let-value="value" ngx-datatable-cell-template>
                     <span>{{rowIndex + 1}}</span>
                 </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Requisition No." prop="requisitionNo" >
+            <ngx-datatable-column name="Requisition No." prop="requisitionNo" [width]="150" [minWidth]="135">
 
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Status" prop="status" >
+            <ngx-datatable-column name="Status" prop="status" [width]="160" [minWidth]="140">
 
             </ngx-datatable-column>
-            <ngx-datatable-column name="Date" prop="date" >
+            <ngx-datatable-column name="Date" prop="date" [width]="130" [minWidth]="125">
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Owner" prop="owner" >
+            <ngx-datatable-column name="Owner" prop="owner" [width]="160" [minWidth]="140">
 
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Department" prop="department" >
+            <ngx-datatable-column name="Department" prop="department" [width]="160" [minWidth]="140">
 
             </ngx-datatable-column>
-            <ngx-datatable-column name="Title" prop="title" >
+            <ngx-datatable-column name="Title" prop="title" [width]="220" [minWidth]="180">
 
             </ngx-datatable-column>
-            <ngx-datatable-column name="Account" prop="account" >
+            <ngx-datatable-column name="Account" prop="account" [width]="150" [minWidth]="135">
 
             </ngx-datatable-column>
             
-            <ngx-datatable-column name="Total Amount"  prop="totalAmount"
+            <ngx-datatable-column name="Total Amount" prop="totalAmount" [width]="140" [minWidth]="130"
                 [sortable]="false">
             </ngx-datatable-column>
 

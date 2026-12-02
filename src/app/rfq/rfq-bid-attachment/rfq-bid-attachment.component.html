@@ -1,13 +1,11 @@
 <div class="modal-header">
-  Attachments
-  <button type="button" class="close" aria-label="Close" (click)="closeDialog()">
-    <span aria-hidden="true">&times;</span>
-  </button>
+  <h5 class="modal-title mb-0">Attachments</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeDialog()"></button>
 </div>
 
 <div class="modal-body">
   <form [formGroup]="AttachmentForm">
-    <div class="form-row">
+    <div class="row g-2">
 
       <!-- PROCUREMENT ATTACHMENTS -->
       <div class="col-12 mt-2">
@@ -18,21 +16,23 @@
         <ngx-datatable class="bootstrap core-bootstrap" [rows]="procurementAttachments" [columnMode]="'standard'"
           [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="5" [scrollbarH]="true">
 
-          <ngx-datatable-column name="Sr. No." [width]="80">
+          <ngx-datatable-column name="Sr. No." [width]="75" [minWidth]="65" [canAutoResize]="false">
             <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
               {{ rowIndex + 1 }}
             </ng-template>
           </ngx-datatable-column>
 
-          <ngx-datatable-column name="File Name" prop="fileName" [width]="300"></ngx-datatable-column>
-          <ngx-datatable-column name="Type" prop="contentType" [width]="200"></ngx-datatable-column>
+          <ngx-datatable-column name="File Name" prop="fileName" [width]="260" [minWidth]="180"></ngx-datatable-column>
+          <ngx-datatable-column name="Type" prop="contentType" [width]="180" [minWidth]="130"></ngx-datatable-column>
 
-          <ngx-datatable-column name="Actions" [width]="100">
+          <ngx-datatable-column name="Actions" [width]="100" [minWidth]="90">
             <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
-              <a matTooltip="Download File" style="cursor: pointer; color: #5a5a5a; margin-right: 10px;"
-                (click)="downloadAttachment(procurementAttachments[rowIndex])">
-                <i class="ft-download" style="font-size: 1.3rem;"></i>
-              </a>
+              <div class="attachment-actions">
+                <a class="attachment-action-link" matTooltip="Download File" style="color: #5a5a5a;"
+                  (click)="downloadAttachment(procurementAttachments[rowIndex])">
+                  <i class="ft-download" style="font-size: 1.3rem;"></i>
+                </a>
+              </div>
             </ng-template>
           </ngx-datatable-column>
         </ngx-datatable>
@@ -52,7 +52,7 @@
       </div>
 
       <div class="col-12 form-group mt-2">
-        <input type="file" *ngIf="!viewMode" (change)="onFileSelected($event)" class="form-control1"
+        <input type="file" *ngIf="!viewMode" (change)="onFileSelected($event)" class="form-control"
           accept=".pdf, .doc, .docx, .xls, .csv" multiple>
       </div>
 
@@ -60,33 +60,35 @@
         <ngx-datatable class="bootstrap core-bootstrap" [rows]="vendorAttachments" [columnMode]="'standard'"
           [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="5" [scrollbarH]="true">
 
-          <ngx-datatable-column name="Sr. No." [width]="80">
+          <ngx-datatable-column name="Sr. No." [width]="75" [minWidth]="65" [canAutoResize]="false">
             <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
               {{ rowIndex + 1 }}
             </ng-template>
           </ngx-datatable-column>
 
-          <ngx-datatable-column name="File Name" prop="fileName" [width]="300"></ngx-datatable-column>
-          <ngx-datatable-column name="Type" prop="contentType" [width]="200"></ngx-datatable-column>
+          <ngx-datatable-column name="File Name" prop="fileName" [width]="260" [minWidth]="180"></ngx-datatable-column>
+          <ngx-datatable-column name="Type" prop="contentType" [width]="180" [minWidth]="130"></ngx-datatable-column>
 
-          <ngx-datatable-column name="Actions" [width]="100">
+          <ngx-datatable-column name="Actions" [width]="120" [minWidth]="110">
             <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
-              <a matTooltip="Download" style="cursor: pointer; color: #5a5a5a; margin-right: 10px;"
-                (click)="downloadAttachment(vendorAttachments[rowIndex])">
-                <i class="ft-download" style="font-size: 1.3rem;"></i>
-              </a>
+              <div class="attachment-actions">
+                <a class="attachment-action-link" matTooltip="Download" style="color: #5a5a5a;"
+                  (click)="downloadAttachment(vendorAttachments[rowIndex])">
+                  <i class="ft-download" style="font-size: 1.3rem;"></i>
+                </a>
 
-              <a *ngIf="!viewMode" matTooltip="Delete" style="cursor: pointer; color: #d9534f;"
-                (click)="deleteVendorAttachment(rowIndex)">
-                <img src="assets/img/svg-icons/delete-icon.svg" alt="Delete" style="width: 18px; height: 18px; vertical-align: middle;" />
-              </a>
+                <a class="attachment-action-link" *ngIf="!viewMode" matTooltip="Delete" style="color: #d9534f;"
+                  (click)="deleteVendorAttachment(rowIndex)">
+                  <img src="assets/img/svg-icons/delete-icon.svg" alt="Delete" style="width: 18px; height: 18px; vertical-align: middle;" />
+                </a>
+              </div>
             </ng-template>
           </ngx-datatable-column>
         </ngx-datatable>
       </div>
 
       <!-- Upload Button -->
-      <div class="col-12 form-group mt-3 text-right">
+      <div class="col-12 form-group mt-3 text-end">
         <button type="button" class="btn btn-primary" (click)="uploadFiles()" [disabled]="viewMode">
           Upload Files
         </button>

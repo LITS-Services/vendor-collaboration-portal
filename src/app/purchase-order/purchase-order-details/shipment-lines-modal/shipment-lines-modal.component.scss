@@ -12,16 +12,27 @@ input[disabled] {
   width: 100%;
 }
 
+.table-card--shipment-lines {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.table-inner--shipment-lines {
+  min-width: 400px;
+}
+
 .table__row {
   display: grid;
   gap: 12px;
   padding: 10px 14px;
   align-items: center;
   width: 100%;
-  max-width: 100%;
   box-sizing: border-box;
 
   &:not(.table__row--head) {
+    align-items: start;
     border-top: 1px solid #f1f5f9;
     transition: background-color 0.2s ease;
 
@@ -29,6 +40,10 @@ input[disabled] {
       background-color: rgba(36, 157, 87, 0.06);
     }
   }
+}
+
+.row-index-cell {
+  padding-top: 6px;
 }
 
 .table__row--head {
@@ -58,15 +73,12 @@ input[disabled] {
 }
 
 .table__row--shipment-lines {
-  grid-template-columns:
-    minmax(0, 0.6fr)  /* # */
-    minmax(0, 1.2fr)  /* Qty to Ship */
-    minmax(0, 1.4fr); /* Shipment Date */
+  grid-template-columns: 40px minmax(110px, 1fr) minmax(160px, 1.3fr);
 }
 
 .table-scroll--shipment-lines {
   max-height: 230px;
-  overflow-x: hidden;
+  overflow-x: visible;
   overflow-y: auto;
 }
 
@@ -97,4 +109,22 @@ input[disabled] {
 
 .text-center {
   text-align: center;
+}
+
+@media (max-width: 576px) {
+  .table__row {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .table__row--head,
+  .table__row--head > div {
+    font-size: 12px !important;
+  }
+
+  .table__row--shipment-lines input.form-control {
+    padding: 6px 8px;
+    height: 36px;
+    font-size: 13px;
+  }
 }

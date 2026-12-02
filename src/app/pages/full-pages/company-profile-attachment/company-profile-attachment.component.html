@@ -41,7 +41,7 @@
     <div class="col-12 mt-3">
       <div class="pr-table-wrapper" appDatatableAutoResize [datatable]="datatable">
         <ngx-datatable #datatable class="bootstrap core-bootstrap" [rows]="attachedFiles" [columnMode]="'force'"
-          [headerHeight]="42" [footerHeight]="50" rowHeight="42" [limit]="10" [scrollbarH]="isMobile">
+          [headerHeight]="42" [footerHeight]="50" [rowHeight]="48" [limit]="10" [scrollbarH]="true">
 
           <!-- File Name -->
           <ngx-datatable-column [flexGrow]="2" [minWidth]="160" name="File Name" prop="fileName">

@@ -90,8 +90,19 @@
   position: relative;
   flex: 1 1 auto;
   padding: 1.5rem;
-  height: 500px !important;
+  max-height: calc(100vh - 180px);
+  height: auto;
   overflow-y: auto !important;
+}
+
+@media (max-width: 576px) {
+  .modal-body {
+    padding: 0.75rem;
+
+    .card-body {
+      padding: 0.75rem;
+    }
+  }
 }
 @media (min-width: 1200px) {
   .horizontal-layout .chat-application {

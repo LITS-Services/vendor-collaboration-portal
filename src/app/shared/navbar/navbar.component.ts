@@ -33,6 +33,8 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   menuPosition = "Side";
   isSmallScreen = false;
   username: string = "";
+  userRole: string = "";
+  isScrolled: boolean = false;
   profilePicture: string = "assets/img/profile/user.png"; // default avatar
   private sub!: Subscription;
 
@@ -56,8 +58,8 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   control = new UntypedFormControl();
   public config: any = {};
 
-  @ViewChild("notifRoot", { static: false })
-  notifRoot!: ElementRef<HTMLElement>;
+  @ViewChildren("notifRoot")
+  notifRoots!: QueryList<ElementRef<HTMLElement>>;
 
   notifOpen = false;
 
@@ -147,8 +149,14 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
     if (this.layoutSub) this.layoutSub.unsubscribe();
     if (this.configSub) this.configSub.unsubscribe();
+  }
+
+  @HostListener("window:scroll", [])
+  onWindowScroll() {
+    this.isScrolled = (window.pageYOffset || document.documentElement.scrollTop || 0) > 10;
   }
 
   @HostListener("window:resize", ["$event"])
@@ -288,8 +296,9 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostListener("document:click", ["$event"])
   onDocClick(ev: MouseEvent): void {
     if (!this.notifOpen) return;
-    const root = this.notifRoot?.nativeElement;
-    if (root && !root.contains(ev.target as Node)) {
+    const target = ev.target as Node;
+    const clickedInside = this.notifRoots?.some((r) => r.nativeElement.contains(target));
+    if (!clickedInside) {
       this.closePanel();
     }
   }
@@ -340,6 +349,7 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
       next: (res: any) => {
         const userData = res.$values ? res.$values[0] : res;
         this.username = userData.userName || "";
+        this.userRole = userData.roleName || userData.role || "Vendor";
         this.profilePicture = this.formatBase64Image(userData.profilePicture);
         this.cdr.detectChanges(); // update UI immediately
       },

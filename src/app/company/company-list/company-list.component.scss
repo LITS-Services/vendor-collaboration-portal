@@ -416,8 +416,8 @@ input:checked+.slider:before {
 
 /* Filter Dropdown */
 ::ng-deep .filter-dropdown {
-  min-width: 320px !important;
-  width: 320px !important;
+  min-width: 0 !important;
+  width: min(320px, calc(100vw - 24px)) !important;
   padding: 18px 20px !important;
 
   .filter-header {
@@ -514,5 +514,48 @@ input:checked+.slider:before {
     text-decoration: underline;
     font-size: 13px;
     cursor: pointer;
+  }
+}
+
+:host ::ng-deep ngb-pagination .pagination,
+:host ::ng-deep .ngb-pagination {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 6px;
+}
+
+@media (max-width: 576px) {
+  .table-toolbar {
+    width: 100%;
+
+    .search-item {
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: flex-start;
+    }
+
+    .filter-toolbar-item {
+      flex-shrink: 0;
+    }
+
+    .toolbar-search-box {
+      width: 100%;
+
+      .toolbar-search-input {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  :host ::ng-deep ngb-pagination .page-item,
+  :host ::ng-deep .ngb-pagination .page-item {
+    margin: 0 2px;
+
+    .page-link {
+      padding: 4px 9px;
+      font-size: 13px;
+    }
   }
 }

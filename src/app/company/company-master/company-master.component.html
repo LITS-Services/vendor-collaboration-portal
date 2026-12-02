@@ -1,19 +1,14 @@
 <!-- Header Starts -->
-<div class="row align-items-center">
-  <div class="col-6">
-    <h1 class="mb-1">Companies</h1>
-  </div>
-  <div class="col-6 text-end">
+<div class="row">
+  <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="mb-0">Companies</h1>
     <!-- Register New Company Button -->
-  <!-- Register New Company Button -->
-<button
-  *ngIf="showRegisterButton"
-  class="btn btn-primary"
-  (click)="newCompany()"
-  style="float: right;">
-  Register New Company
-</button>
-
+    <button
+      *ngIf="showRegisterButton"
+      class="btn btn-primary"
+      (click)="newCompany()">
+      Register New Company
+    </button>
   </div>
 </div>
 <!-- Header End -->
@@ -36,18 +31,12 @@
         <div class="media pb-1">
           <div class="media-body">
             <h1>{{ totalCompaniesCount }}</h1>
-            <div class="row  align-items-center">
-              <div class="col-2  d-flex justify-content-center">
-                <div class="cube">
-                  <span class="text-card"><i class="ft-chevron-up mr-2"></i>17%</span>
-                </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+              <div class="cube">
+                <span class="text-card"><i class="ft-chevron-up me-2"></i>17%</span>
               </div>
-              <div class="col-8 text-center mt-2">
-                <h6>Last three months</h6>
-              </div>
-              <div class="col-2 d-flex justify-content-center">
-                <img src="/assets/img/icons/Vector1.svg" class="vector1" alt="">
-              </div>
+              <h6 class="mb-0">Last three months</h6>
+              <img src="/assets/img/icons/Vector1.svg" class="vector1" alt="">
             </div>
           </div>
         </div>
@@ -65,18 +54,12 @@
           <div class="media-body">
             <!-- Dynamic total count -->
             <h1>{{ newlyOnboardedCount }}</h1>
-            <div class="row  align-items-center">
-              <div class="col-2 d-flex justify-content-center">
-                <div class="cube">
-                  <span class="text-card"><i class="ft-chevron-up mr-2"></i>17%</span>
-                </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+              <div class="cube">
+                <span class="text-card"><i class="ft-chevron-up me-2"></i>17%</span>
               </div>
-              <div class="col-8 text-center mt-2">
-                <h6>Last three months</h6>
-              </div>
-              <div class="col-2 d-flex justify-content-center">
-                <img src="/assets/img/icons/Vector1.svg" class="vector1" alt="">
-              </div>
+              <h6 class="mb-0">Last three months</h6>
+              <img src="/assets/img/icons/Vector1.svg" class="vector1" alt="">
             </div>
           </div>
         </div>
@@ -99,18 +82,12 @@
           <div class="media-body">
             <!-- Dynamic Inprogress count -->
             <h1>{{ inprogressCount }}</h1>
-            <div class="row  align-items-center">
-              <div class="col-2 d-flex justify-content-center">
-                <div class="cube">
-                  <span class="text-card"><i class="ft-chevron-up mr-2"></i>17%</span>
-                </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mt-2">
+              <div class="cube">
+                <span class="text-card"><i class="ft-chevron-up me-2"></i>17%</span>
               </div>
-              <div class="col-8 text-center mt-2">
-                <h6>Last three months</h6>
-              </div>
-              <div class="col-2 d-flex justify-content-center">
-                <img src="/assets/img/icons/vector2.svg" class="vector1" alt="">
-              </div>
+              <h6 class="mb-0">Last three months</h6>
+              <img src="/assets/img/icons/vector2.svg" class="vector1" alt="">
             </div>
           </div>
         </div>
@@ -142,21 +119,21 @@
           </div>
   
           <div class="card-body">
-              <div class="chart-info gap-3 d-flex text-center justify-content-center mb-2">
-                  <span class="mr-3">
+              <div class="chart-info gap-3 d-flex flex-wrap text-center justify-content-center mb-2">
+                  <span class="me-3">
                     <i class="fa fa-circle primary-color font-small-3 me-1"></i>
                     <span>Positive</span>
                   </span>
-                  <span class="mr-3">
+                  <span class="me-3">
                     <i class="fa fa-circle sec-color lighten-3 font-small-3 me-1"></i>
                     <span>Negative</span>
                   </span>
                 </div>
 
-                  <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                  <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mb-2">
                 <div class="d-flex justify-content-center">
                   <div class="cube">
-                    <span class="text-card"><i class="ft-chevron-up mr-2"></i>17%</span>
+                    <span class="text-card"><i class="ft-chevron-up me-2"></i>17%</span>
                   </div>
                 </div>
                 <div class="text-center mt-2">
@@ -188,30 +165,29 @@
     <div class="col-xl-8 col-12">
       <div class="card">
         <div class="card-header mt-1">
-        <div class="d-flex align-items-baseline gap-4">
-              <h4 class="card-title dash-title">
-                <span>Statistics</span>
-                <!-- <span class="float-right cursor-pointer">
-                  <i class="ft-more-vertical-"></i>
-                </span> -->
-                </h4>
-                <div class="chart-info gap-3 d-flex">
-                  <span class="mr-3">
-                    <i class="fa fa-circle primary-color font-small-3 me-1"></i>
-                    <span>Net Profit</span>
-                  </span>
-                  <span class="mr-3">
-                    <i class="fa fa-circle sec-color lighten-3 font-small-3 me-1"></i>
-                    <span>Revenue</span>
-                  </span>
-                </div>
-      
+          <div class="d-flex flex-wrap align-items-baseline gap-2 gap-sm-4">
+            <h4 class="card-title dash-title mb-0">
+              <span>Statistics</span>
+              <!-- <span class="float-right cursor-pointer">
+                <i class="ft-more-vertical-"></i>
+              </span> -->
+            </h4>
+            <div class="chart-info gap-3 d-flex flex-wrap">
+              <span class="me-3">
+                <i class="fa fa-circle primary-color font-small-3 me-1"></i>
+                <span>Net Profit</span>
+              </span>
+              <span class="me-3">
+                <i class="fa fa-circle sec-color lighten-3 font-small-3 me-1"></i>
+                <span>Revenue</span>
+              </span>
+            </div>
+          </div>
         </div>
-       
-      
+
         <div class="card-content">
           <div class="card-body">
-            <div id="line-chart1" class="height-350">
+            <div id="line-chart1">
               <apx-chart
                       [series]="columnChartOptions.series"
                       [colors]="columnChartOptions.colors"

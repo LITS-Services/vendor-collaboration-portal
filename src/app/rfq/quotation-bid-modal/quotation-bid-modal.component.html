@@ -3,25 +3,19 @@
     <!-- Action Bar -->
 
     <div class="row">
-      <div class="col-6 gap-2 d-flex align-items-center">
-        <button class="btn btn-outline-secondary rounded-circle" (click)="router.navigate(['rfq/rfq-list'])"
-          style="position: sticky; width: 40px; height: 40px; display: flex ; align-items: center; justify-content: center;">
-          <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
-        </button>
-        <h1 class="mb-0">Quotation Quote</h1>
-      </div>
-      <div class="col-6 d-flex align-items-center justify-content-end">
-        <!-- <button class="btn btn-outline-primary me-2">Cancel</button> -->
+      <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary rounded-circle flex-shrink-0"
+            (click)="router.navigate(['rfq/rfq-list'])"
+            style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
+          </button>
+          <h1 class="mb-0">Quotation Quote</h1>
+        </div>
         <button class="btn btn-primary" (click)="submitBids()">
-            <i class="ft-check me-1"></i>
-          Submit Quote</button>
-        <!-- <button 
-        class="btn btn-primary"
-        [disabled]="isLoading"
-        (click)="submitForm()">
-        {{ isEditMode ? 'Update Company' : 'Add Company' }}
-    </button> -->
-    
+          <i class="ft-check me-1"></i>
+          Submit Quote
+        </button>
       </div>
     </div>
 
@@ -75,23 +69,17 @@
             
                 <h2 ngbAccordionHeader>
                   <button ngbAccordionButton type="button" class="w-100">
-                    <div class="col-md-12 d-flex align-items-center w-100">
-                      <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 w-100">
+                      <div class="d-flex align-items-center">
+                        <span class="panel-icon">
+                          <label class="mb-0">Quotation Items</label>
+                        </span>
+                        <i class="ft ft-chevron-down accordion-chevron ms-1"></i>
+                      </div>
 
-                     
-                      <span class="panel-icon">
-                        <label class="mb-0">       Quotation Items</label>
-                      </span>
-                      
-                      <i class="ft ft-chevron-down accordion-chevron ms-1"></i>
-                    </div>
-
-                      <span class="items-count ms-2">Items listed: {{ getFormattedItemCount() }}</span>
+                      <span class="items-count">Items listed: {{ getFormattedItemCount() }}</span>
                     </div>
                   </button>
-                  
-
-       
                 </h2>
             
                 <div ngbAccordionCollapse>
@@ -270,20 +258,18 @@
             
                 <h2 ngbAccordionHeader>
                   <button ngbAccordionButton type="button" class="w-100">
-                    <div class="d-flex align-items-baseline gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2 w-100">
+                      <div class="d-flex align-items-center">
+                        <span class="panel-icon">
+                          <label class="mb-0">Comments</label>
+                        </span>
+                        <i class="ft ft-chevron-down accordion-chevron ms-1"></i>
+                      </div>
 
-                        
-                       <div class="align-items-center">
-                      <span class="panel-icon">
-                        <label class="mb-0"> Comments</label>
-                      </span>
-                      <i class="ft ft-chevron-down accordion-chevron ms-1"></i>
-                    </div>
-            
                       <div class="last-message-div" *ngIf="lastMessageAgo; else noLastMsg">
                         Last message: <span class="last-message-time">{{ lastMessageAgo }}</span>
                       </div>
-            
+
                       <ng-template #noLastMsg>
                         <small class="text-muted">No messages yet</small>
                       </ng-template>
@@ -336,17 +322,17 @@
                           </div>
                         </div>
             
-                        <form [formGroup]="form" (ngSubmit)="insertComment()" class="mt-2 d-flex align-items-center">
-                          <div class="col-md-10">
+                        <form [formGroup]="form" (ngSubmit)="insertComment()" class="mt-2 d-flex align-items-center gap-2">
+                          <div class="flex-grow-1 min-w-0">
                             <textarea id="vendorComment" class="form-control" rows="1"
                               placeholder="Write a comment for this request for quotation..." formControlName="comment"
                               [readonly]="viewMode"
                               (keydown)="onTyping()"
                               (keydown.enter)="onEnterPress($event)"></textarea>
                           </div>
-            
-                          <div>
-                            <button type="submit" class="btn btn-primary ms-2" [disabled]="form.invalid">
+
+                          <div class="flex-shrink-0">
+                            <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
                               <i class="fa fa-paper-plane me-1"></i>
                               Send
                             </button>
@@ -380,7 +366,7 @@
 <!-- Attachments Modal -->
 <ng-template #attachmentsModal let-modal>
   <div class="modal-header bg-light">
-    <h5 class="modal-title">
+    <h5 class="modal-title text-break">
       <i class="fa fa-paperclip me-2 text-white"></i>
       Procurement Attachments - {{ selectedItem?.itemName }}
     </h5>
@@ -390,13 +376,13 @@
   <div class="modal-body">
     <div *ngIf="selectedItem?.quotationItemAttachments?.length; else noAttachments">
       <ul class="list-group">
-        <li class="list-group-item d-flex justify-content-between align-items-center"
+        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2"
           *ngFor="let att of selectedItem.quotationItemAttachments">
-          <span>
+          <span class="text-break min-w-0 flex-grow-1">
             <i class="fa fa-file text-secondary me-2"></i>
             {{ att.fileName }}
           </span>
-          <button class="btn btn-sm btn-outline-primary" (click)="downloadProcurementAttachment(att)">
+          <button class="btn btn-sm btn-outline-primary flex-shrink-0" (click)="downloadProcurementAttachment(att)">
             <i class="fa fa-download me-1"></i>
             Download
           </button>

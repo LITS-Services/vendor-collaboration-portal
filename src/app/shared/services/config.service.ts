@@ -44,18 +44,18 @@ export class ConfigService {
     return this.templateConf = {
       layout: {
         variant: "Light",
-        menuPosition: "Top",
+        menuPosition: "Side",
         customizer: {
-          hidden: false
+          hidden: true
         },
         navbar: {
-          type: 'fixed'
+          type: 'Static'
         },
         sidebar: {
           collapsed: false,
-          size: "sidebar-md",
-          backgroundColor: "man-of-steel",
-          backgroundImage: true,
+          size: "sidebar-lg",
+          backgroundColor: "green-theme",
+          backgroundImage: false,
           backgroundImageURL: "assets/img/sidebar-bg/01.jpg"
         }
       }

@@ -190,7 +190,34 @@ export class SalesReportComponent implements OnInit {
           </div>
         `;
       }
-    }
+    },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 210 },
+          legend: {
+            position: 'bottom',
+            horizontalAlign: 'center',
+            fontSize: '11px',
+            itemMargin: { horizontal: 6, vertical: 2 }
+          },
+          xaxis: {
+            labels: {
+              rotate: -45,
+              rotateAlways: false,
+              hideOverlappingLabels: true,
+              style: { colors: '#8B9B93', fontSize: '10px' }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: { colors: '#8B9B93', fontSize: '10px' }
+            }
+          }
+        }
+      }
+    ]
   };
 
   // Exhibit 1.2: Payment & Receivables Breakdown
@@ -204,7 +231,36 @@ export class SalesReportComponent implements OnInit {
     yaxis: { labels: { formatter: (val: any) => this.formatShortNum(val), style: { colors: '#64748b', fontSize: '10.5px' } } },
     grid: { strokeDashArray: 3, borderColor: '#e2e8f0' },
     legend: { show: false },
-    tooltip: { y: { formatter: (val: any) => `${(Number(val) || 0).toLocaleString()} SAR` } }
+    tooltip: { y: { formatter: (val: any) => `${(Number(val) || 0).toLocaleString()} SAR` } },
+    responsive: [
+      {
+        breakpoint: 576,
+        options: {
+          chart: { height: 210 },
+          plotOptions: {
+            bar: { columnWidth: '52%' }
+          },
+          legend: {
+            show: false,
+            position: 'bottom',
+            horizontalAlign: 'center'
+          },
+          xaxis: {
+            labels: {
+              rotate: -25,
+              rotateAlways: false,
+              hideOverlappingLabels: true,
+              style: { colors: '#475569', fontSize: '10px', fontWeight: 600 }
+            }
+          },
+          yaxis: {
+            labels: {
+              style: { colors: '#64748b', fontSize: '10px' }
+            }
+          }
+        }
+      }
+    ]
   };
 
   constructor(

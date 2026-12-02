@@ -69,6 +69,7 @@ export class FullLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
           this.overlayContent = true;
         }
         this.toggleSidebar();
+        this.cdr.markForCheck();
       });
   }
 
@@ -381,7 +382,8 @@ export class FullLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
       this.innerWidth = event.target.innerWidth;
       this.setMenuLayout();
       this.hideCompactMenuOnSmallScreen();
-    }).bind(this), 500);
+      this.cdr.markForCheck();
+    }).bind(this), 200);
   }
 
 

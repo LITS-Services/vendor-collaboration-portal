@@ -86,6 +86,15 @@ export class PurchaseOrderMasterComponent implements OnInit {
         return total + '%';
       }
     },
+    responsiveOptions: [
+      ['screen and (max-width: 576px)', {
+        chartPadding: 10,
+        donutWidth: 16
+      }],
+      ['screen and (min-width: 577px) and (max-width: 991px)', {
+        chartPadding: 15
+      }]
+    ],
     events: {
       draw(data: any): void {
         if (data.type === 'label') {
@@ -159,7 +168,22 @@ export class PurchaseOrderMasterComponent implements OnInit {
             return "$" + val + " thousands"
           }
         }
-      }
+      },
+      responsive: [
+        {
+          breakpoint: 576,
+          options: {
+            chart: {
+              height: 260
+            },
+            plotOptions: {
+              bar: {
+                columnWidth: '45%'
+              }
+            }
+          }
+        }
+      ]
     }
   }
 

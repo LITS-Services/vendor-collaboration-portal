@@ -3,7 +3,7 @@
 /* Filter Card */
 .filter-card {
   border: 1px solid #E2E8F0;
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
   background: #ffffff;
   margin-bottom: 12px !important;
@@ -138,6 +138,7 @@
   &__footer {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 16px;
     padding-top: 10px;
     padding-left: 42px;
@@ -263,6 +264,7 @@
   width: 100%;
   border-radius: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid #edf2f7;
 }
 
@@ -349,7 +351,9 @@
 .bids-tab {
   border-bottom: none !important;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 6px;
   margin-bottom: 0;
 
   .nav-item {
@@ -360,7 +364,6 @@
     font-size: 13px;
     background: #ffffff;
     color: #4e555b !important;
-    margin-right: 6px;
     border: 1px solid #e4e4e4;
     border-radius: 6px;
     padding: 7px 16px;
@@ -392,9 +395,15 @@
 }
 
 /* Search Box */
+.ledger-search-wrap {
+  width: 260px;
+  max-width: 100%;
+}
+
 .ledger-search-box {
   position: relative;
-  width: 260px;
+  width: 100%;
+  max-width: 260px;
 
   i {
     position: absolute;
@@ -481,7 +490,8 @@
   color: #ffffff;
   border-radius: 12px;
   padding: 10px 14px;
-  min-width: 200px;
+  min-width: 150px;
+  max-width: calc(100vw - 48px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
@@ -516,6 +526,77 @@
   font-weight: 700;
   letter-spacing: 0.2px;
   margin-left: auto;
+}
+
+@media (max-width: 576px) {
+  .table-toolbar .toolbar-action-btn {
+    padding: 5px 8px !important;
+    font-size: 13px !important;
+    gap: 5px !important;
+
+    .toolbar-label {
+      font-size: 13px !important;
+    }
+
+    .toolbar-icon,
+    i.toolbar-icon {
+      width: 15px !important;
+      height: 15px !important;
+      font-size: 14px !important;
+    }
+  }
+
+  .panel-card,
+  .table-panel-card {
+    padding: 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .panel-card__body {
+    min-height: 210px;
+  }
+
+  .chart-skeleton {
+    height: 210px;
+
+    &__footer {
+      gap: 8px;
+      padding-left: 16px;
+    }
+  }
+
+  .bids-tab {
+    width: 100%;
+
+    .nav-link {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+  }
+
+  .ledger-search-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ledger-search-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .dashboard-listing-table {
+    thead th,
+    tbody td,
+    tfoot tr.table-subtotal-row td {
+      padding: 0.6rem 0.65rem !important;
+      font-size: 12px !important;
+    }
+  }
+
+  .table-panel-card .ngx-datatable.bootstrap .datatable-footer .datatable-footer-inner {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 @media print {

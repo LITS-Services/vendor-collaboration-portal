@@ -17,7 +17,7 @@
 
           <div *ngIf="!profileImage || profileImage === 'assets/img/profile/user.png'"
             class="user-profile-image d-flex align-items-center justify-content-center bg-light">
-            <i class="ft-user" style="font-size: 80px; color: #cbd5e1;"></i>
+            <i class="ft-user profile-placeholder-icon"></i>
           </div>
 
           <div class="camera-btn">
@@ -135,14 +135,16 @@
 
             <!-- Error Messages -->
             <div *ngIf="passwordResetForm.touched && passwordResetForm.invalid" class="mb-4">
-              <div class="alert bg-light-danger text-danger border-0 small py-2 px-3 rounded-pill d-inline-block">
-                <i class="ft-alert-circle me-2"></i>
-                <span *ngIf="passwordResetForm.get('newPassword')?.invalid || passwordResetForm.hasError('sameAsOld')">
-                  Password must be 6+ chars with uppercase, number, and special char.
-                </span>
-                <span *ngIf="passwordResetForm.hasError('passwordMismatch')">
-                  Passwords do not match.
-                </span>
+              <div class="alert bg-light-danger text-danger border-0 small py-2 px-3 rounded-3 d-flex align-items-start">
+                <i class="ft-alert-circle me-2 mt-1 flex-shrink-0"></i>
+                <div>
+                  <span *ngIf="passwordResetForm.get('newPassword')?.invalid || passwordResetForm.hasError('sameAsOld')">
+                    Password must be 6+ chars with uppercase, number, and special char.
+                  </span>
+                  <span *ngIf="passwordResetForm.hasError('passwordMismatch')">
+                    Passwords do not match.
+                  </span>
+                </div>
               </div>
             </div>
 

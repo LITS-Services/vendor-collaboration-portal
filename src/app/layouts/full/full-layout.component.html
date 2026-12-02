@@ -1,5 +1,5 @@
 <!-- *NAVBAR* starts -->
-<app-navbar (seachTextEmpty)="checkNavbarSeachTextEmpty($event)" class="fixed"></app-navbar>
+<app-navbar (seachTextEmpty)="checkNavbarSeachTextEmpty($event)"></app-navbar>
 <!-- *NAVBAR* ends -->
 
 <div class="wrapper" [ngClass]="{'show-overlay': !isNavbarSeachTextEmpty}" (click)="onWrapperClick();" (window:resize)="onResize($event)">

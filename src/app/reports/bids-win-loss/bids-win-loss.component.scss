@@ -1,1 +1,17 @@
 @import '../sales-report/sales-report.component.scss';
+
+.dashboard-listing-table tbody td.wrap-cell,
+.wrap-cell {
+  white-space: normal !important;
+  min-width: 180px;
+}
+
+.title-truncate-cell {
+  max-width: 250px;
+}
+
+@media (max-width: 576px) {
+  .title-truncate-cell {
+    max-width: 150px;
+  }
+}

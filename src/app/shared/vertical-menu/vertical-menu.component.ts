@@ -4,7 +4,6 @@ import {
 } from "@angular/core";
 import { ROUTES } from './vertical-menu-routes.config';
 import { HROUTES } from '../horizontal-menu/navigation-routes.config';
-
 import { Router } from "@angular/router";
 import { TranslateService } from '@ngx-translate/core';
 import { customAnimations } from "../animations/custom-animations";
@@ -24,7 +23,8 @@ export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('toggleIcon') toggleIcon: ElementRef;
   public menuItems: any[];
   level: number = 0;
-  logoUrl = 'assets/img/logo.png';
+  logoUrl = 'assets/img/LITS Procurement and Sourcing.png';
+  expandedLogoUrl = 'assets/img/LITS Procurement and Sourcing.png';
   public config: any = {};
   protected innerWidth: any;
   layoutSub: Subscription;
@@ -46,20 +46,17 @@ export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isTouchDevice();
   }
 
-
   ngOnInit() {
-    this.menuItems = ROUTES;
+    this.menuItems = this.config?.layout?.menuPosition === 'Top' ? HROUTES : ROUTES;
   }
 
   ngAfterViewInit() {
-
     this.configSub = this.configService.templateConf$.subscribe((templateConf) => {
       if (templateConf) {
         this.config = templateConf;
       }
       this.loadLayout();
       this.cdr.markForCheck();
-
     });
 
     this.layoutSub = this.layoutService.overlaySidebarToggle$.subscribe(
@@ -68,48 +65,85 @@ export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {
           this.collapseSidebar = collapse;
         }
       });
-
   }
-
 
   @HostListener('window:resize', ['$event'])
   onWindowResize(event) {
-      if (this.resizeTimeout) {
-          clearTimeout(this.resizeTimeout);
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+    this.resizeTimeout = setTimeout(() => {
+      this.innerWidth = event.target.innerWidth;
+      this.loadLayout();
+      this.cdr.markForCheck();
+    }, 200);
+  }
+
+  @HostListener('document:click')
+  onDocumentClick() {
+    const tooltipElements = document.querySelectorAll('.tooltip');
+    tooltipElements.forEach((tooltip: any) => {
+      if (tooltip.parentNode) {
+        tooltip.parentNode.removeChild(tooltip);
       }
-      this.resizeTimeout = setTimeout((() => {
-        this.innerWidth = event.target.innerWidth;
-          this.loadLayout();
-      }).bind(this), 500);
+    });
+  }
+
+  get isRtl(): boolean {
+    return (
+      typeof document !== 'undefined' &&
+      (document.documentElement.dir === 'rtl' ||
+        document.body?.classList.contains('rtl'))
+    );
+  }
+
+  get tooltipPlacement(): string | string[] {
+    return this.isRtl
+      ? ['left', 'left-top', 'left-bottom']
+      : ['right', 'right-top', 'right-bottom'];
+  }
+
+  getIconMaskUrl(icon: string): string {
+    if (!icon) return '';
+    return `url('${encodeURI(icon)}')`;
+  }
+
+  isMenuParentActive(menuItem: any): boolean {
+    if (!menuItem?.submenu?.length) return false;
+    const currentUrl = (this.router?.url || '').split('?')[0].split('#')[0];
+    if (!currentUrl) return false;
+    return menuItem.submenu.some((sub: any) => {
+      if (sub?.path && (currentUrl === sub.path || currentUrl.startsWith(sub.path + '/'))) {
+        return true;
+      }
+      if (sub?.submenu?.length) {
+        return sub.submenu.some(
+          (subSub: any) =>
+            subSub?.path && (currentUrl === subSub.path || currentUrl.startsWith(subSub.path + '/'))
+        );
+      }
+      return false;
+    });
   }
 
   loadLayout() {
-
-    if (this.config.layout.menuPosition === "Top") { // Horizontal Menu
-      if (this.innerWidth < 1200) { // Screen size < 1200
+    if (this.config.layout.menuPosition === "Top") {
+      if (this.innerWidth < 1200) {
         this.menuItems = HROUTES;
       }
-    }
-    else if (this.config.layout.menuPosition === "Side") { // Vertical Menu{
+    } else if (this.config.layout.menuPosition === "Side") {
       this.menuItems = ROUTES;
     }
 
-
-
-
     if (this.config.layout.sidebar.backgroundColor === 'white') {
       this.logoUrl = 'assets/img/logo-dark.png';
-    }
-    else {
-      this.logoUrl = 'assets/img/logo.png';
+      this.expandedLogoUrl = 'assets/img/logo-dark.png';
+    } else {
+      this.logoUrl = 'assets/img/LITS Procurement and Sourcing.png';
+      this.expandedLogoUrl = 'assets/img/LITS Procurement and Sourcing.png';
     }
 
-    if(this.config.layout.sidebar.collapsed) {
-      this.collapseSidebar = true;
-    }
-    else {
-      this.collapseSidebar = false;
-    }
+    this.collapseSidebar = !!this.config.layout.sidebar.collapsed;
   }
 
   toggleSidebar() {
@@ -122,30 +156,31 @@ export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {
     }, 300);
   }
 
-  fireRefreshEventOnWindow = function () {
+  fireRefreshEventOnWindow() {
     const evt = document.createEvent("HTMLEvents");
     evt.initEvent("resize", true, false);
     window.dispatchEvent(evt);
-  };
+  }
 
   CloseSidebar() {
     this.layoutService.toggleSidebarSmallScreen(false);
   }
 
-  isTouchDevice() {
-
-    const isMobile = this.deviceService.isMobile();
-    const isTablet = this.deviceService.isTablet();
-
-    if (isMobile || isTablet) {
-      this.perfectScrollbarEnable = false;
+  onLeafMenuClick() {
+    if (this.innerWidth < 1200) {
+      this.layoutService.toggleSidebarSmallScreen(false);
     }
-    else {
-      this.perfectScrollbarEnable = true;
-    }
-
   }
 
+  isSvg(icon: string): boolean {
+    return !!icon && (icon.endsWith('.svg') || icon.includes('/'));
+  }
+
+  isTouchDevice() {
+    const isMobile = this.deviceService.isMobile();
+    const isTablet = this.deviceService.isTablet();
+    this.perfectScrollbarEnable = !(isMobile || isTablet);
+  }
 
   ngOnDestroy() {
     if (this.layoutSub) {
@@ -154,7 +189,5 @@ export class VerticalMenuComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.configSub) {
       this.configSub.unsubscribe();
     }
-
   }
-
 }

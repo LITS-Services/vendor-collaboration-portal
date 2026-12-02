@@ -5,7 +5,7 @@
   .cstm-ui-card {
     background: #fff;
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
   .header-buttons,
@@ -189,15 +189,40 @@
   }
 
   // Shipment table layout (3 columns)
+  .table-card--shipment {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+
+  .table-inner--shipment {
+    min-width: 560px;
+  }
+
   .table__row--shipment {
     grid-template-columns:
-      minmax(0, 2.2fr)  /* Item */
-      minmax(0, 1fr)    /* Quantity */
-      minmax(0, 1.3fr); /* Delivery Date */
+      minmax(170px, 2.2fr)  /* Item */
+      minmax(130px, 1fr)    /* Quantity */
+      minmax(175px, 1.3fr); /* Delivery Date */
+
+    &:not(.table__row--head) > .shipment-input-cell {
+      overflow: visible;
+    }
+
+    input.form-control {
+      padding: 6px 8px;
+      height: 36px;
+      font-size: 13px;
+      min-width: 0;
+      width: 100%;
+    }
   }
 
   .table-scroll--shipment {
     max-height: 230px;
+    overflow-x: visible;
+    overflow-y: auto;
   }
 
   .mono {
@@ -233,3 +258,17 @@
       font-size: 1rem; 
       line-height: 1; 
     }
+
+@media (max-width: 576px) {
+  .table__row {
+    padding: 8px 10px;
+  }
+
+  .table__row--head {
+    font-size: 12px !important;
+  }
+
+  .expand-wrapper.expanded {
+    max-height: none;
+  }
+}

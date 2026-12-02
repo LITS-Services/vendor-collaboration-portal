@@ -10,31 +10,30 @@
             </div>
 
             <ngx-datatable class="bootstrap core-bootstrap" [rows]="transformedRfqData"
-            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [columns]="columns"
+            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50"
             rowHeight="50" [limit]="15" [scrollbarH]="true" [loadingIndicator]="loading"
             (sort)="onSort($event)">
-            <ngx-datatable-column name="Sr. No." [resizeable]="false" [width]="30">
+            <ngx-datatable-column name="Sr. No." [resizeable]="false" [width]="75" [minWidth]="70">
                 <ng-template let-rowIndex="rowIndex" let-value="value" ngx-datatable-cell-template>
                     <span>{{rowIndex + 1}}</span>
                 </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column name="Payment ID" prop="paymentID" >
+            <ngx-datatable-column name="Payment ID" prop="paymentID" [width]="135" [minWidth]="125">
             </ngx-datatable-column>
-            <ngx-datatable-column name="Payment Method" prop="paymentMethod" >
+            <ngx-datatable-column name="Payment Method" prop="paymentMethod" [width]="160" [minWidth]="145">
             </ngx-datatable-column>
-            <ngx-datatable-column name="Customer Email" prop="customerEmail" >
+            <ngx-datatable-column name="Customer Email" prop="customerEmail" [width]="210" [minWidth]="180">
             </ngx-datatable-column>
-            <ngx-datatable-column name="Status" prop="status" >
+            <ngx-datatable-column name="Status" prop="status" [width]="160" [minWidth]="140">
             </ngx-datatable-column>
-            <ngx-datatable-column name="Date/Time" prop="date" >
+            <ngx-datatable-column name="Date/Time" prop="date" [width]="140" [minWidth]="130">
             </ngx-datatable-column>
-            <ngx-datatable-column name="Amount" prop="amount" >
+            <ngx-datatable-column name="Amount" prop="amount" [width]="135" [minWidth]="125">
             </ngx-datatable-column>
-            <ngx-datatable-column name="View"  prop="action"
+            <ngx-datatable-column name="View" prop="action" [width]="80" [minWidth]="75"
             [sortable]="false">
             <ng-template let-row="row" ngx-datatable-cell-template>
-                <button class="btn btn-sm"
-                >
+                <button class="btn btn-sm view-action-btn" type="button" aria-label="View">
                 <i class="ft-eye"></i>
               </button>
               </ng-template>

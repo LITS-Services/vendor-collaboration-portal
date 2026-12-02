@@ -46,3 +46,10 @@
   border-color: #cfd6e4;
   background: rgba(97, 109, 137, 0.08);
 }
+
+@media (max-width: 576px) {
+  .status-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}

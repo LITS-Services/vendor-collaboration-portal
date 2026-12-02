@@ -12,7 +12,7 @@ input[disabled] {
   .cstm-ui-card {
     background: #fff;
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
@@ -162,15 +162,28 @@ input[disabled] {
   }
 
   // Invoice items table layout (3 columns)
+  .table-card--invoice-items {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+
+  .table-inner--invoice-items {
+    min-width: 440px;
+  }
+
   .table__row--invoice-items {
     grid-template-columns:
-      minmax(0, 2.0fr)  /* Item */
-      minmax(0, 1.2fr)  /* Accepted Qty */
-      minmax(0, 1.2fr); /* Amount */
+      minmax(160px, 2.0fr)  /* Item */
+      minmax(100px, 1.2fr)  /* Accepted Qty */
+      minmax(110px, 1.2fr); /* Amount */
   }
 
   .table-scroll--invoice-items {
     max-height: 230px;
+    overflow-x: visible;
+    overflow-y: auto;
   }
 
   .mono {
@@ -227,4 +240,32 @@ input[disabled] {
   font-weight: bold;
   font-size: 1rem;
   line-height: 1;
+}
+
+@media (max-width: 576px) {
+  .table__row {
+    padding: 8px 10px;
+  }
+
+  .table__row--head {
+    font-size: 12px !important;
+  }
+
+  .empty-state {
+    padding: 1.75rem 1rem;
+    margin: 1rem 0;
+
+    .empty-icon {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-message {
+      font-size: 1.05rem;
+    }
+
+    .empty-submessage {
+      font-size: 0.875rem;
+    }
+  }
 }
