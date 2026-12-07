@@ -47,7 +47,7 @@
         [columnMode]="'force'" [headerHeight]="42" [footerHeight]="50" [scrollbarH]="true" [rowHeight]="52" [limit]="10">
       
         <!-- Sr. No Column -->
-        <ngx-datatable-column name="Sr. No." [width]="50" [canAutoResize]="false" [sortable]="false">
+        <ngx-datatable-column name="Sr. No." [width]="85" [minWidth]="80" [canAutoResize]="false" [sortable]="false">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span class="ms-1">{{ rowIndex + 1 }}</span>
           </ng-template>
