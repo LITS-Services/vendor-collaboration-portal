@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import {
   ReportsService,
@@ -16,6 +16,7 @@ import { ChartOptions } from '../sales-report/sales-report.component';
   selector: 'app-bids-win-loss',
   templateUrl: './bids-win-loss.component.html',
   styleUrls: ['./bids-win-loss.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BidsWinLossComponent implements OnInit {

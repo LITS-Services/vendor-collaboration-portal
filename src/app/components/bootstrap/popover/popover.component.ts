@@ -1,9 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-popover',
   templateUrl: './popover.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./popover.component.scss']
 
 

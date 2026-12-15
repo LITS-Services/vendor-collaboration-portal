@@ -1,9 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-tooltip',
   templateUrl: './tooltip.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tooltip.component.scss']
 
 

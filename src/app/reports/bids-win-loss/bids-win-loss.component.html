@@ -226,28 +226,28 @@
                       <td>1</td>
                       <td class="font-weight-bold text-dark">RFQs Published / Invited</td>
                       <td class="text-muted wrap-cell">Total quotation opportunities available within the reporting period</td>
-                      <td class="text-right font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsPublished | number }}</td>
+                      <td class="text-right font-weight-bold">{{ $safeNavigationMigration(chartsData?.rfqParticipation?.rfqsPublished) | number }}</td>
                       <td class="text-right font-weight-bold">100.0%</td>
                     </tr>
                     <tr>
                       <td>2</td>
                       <td class="font-weight-bold text-dark">RFQs Participated (Quotes Submitted)</td>
                       <td class="text-muted wrap-cell">RFQs where a formal quotation proposal was submitted</td>
-                      <td class="text-right text-primary font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsReceivingBids | number }}</td>
+                      <td class="text-right text-primary font-weight-bold">{{ $safeNavigationMigration(chartsData?.rfqParticipation?.rfqsReceivingBids) | number }}</td>
                       <td class="text-right font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsPublished ? ((chartsData!.rfqParticipation.rfqsReceivingBids / chartsData!.rfqParticipation.rfqsPublished) * 100 | number:'1.1-1') : '0.0' }}%</td>
                     </tr>
                     <tr>
                       <td>3</td>
                       <td class="font-weight-bold text-dark">RFQs Without Quote</td>
                       <td class="text-muted wrap-cell">Published quotation requests passed without quote submission</td>
-                      <td class="text-right text-warning font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsWithoutBids | number }}</td>
+                      <td class="text-right text-warning font-weight-bold">{{ $safeNavigationMigration(chartsData?.rfqParticipation?.rfqsWithoutBids) | number }}</td>
                       <td class="text-right font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsPublished ? ((chartsData!.rfqParticipation.rfqsWithoutBids / chartsData!.rfqParticipation.rfqsPublished) * 100 | number:'1.1-1') : '0.0' }}%</td>
                     </tr>
                     <tr>
                       <td>4</td>
                       <td class="font-weight-bold text-dark">RFQs Awarded</td>
                       <td class="text-muted wrap-cell">RFQs successfully won and converted into Purchase Orders</td>
-                      <td class="text-right text-success font-weight-bold">{{ chartsData?.rfqParticipation?.rfqsAwarded | number }}</td>
+                      <td class="text-right text-success font-weight-bold">{{ $safeNavigationMigration(chartsData?.rfqParticipation?.rfqsAwarded) | number }}</td>
                       <td class="text-right font-weight-bold text-success">{{ chartsData?.rfqParticipation?.rfqsPublished ? ((chartsData!.rfqParticipation.rfqsAwarded / chartsData!.rfqParticipation.rfqsPublished) * 100 | number:'1.1-1') : '0.0' }}%</td>
                     </tr>
                   </tbody>

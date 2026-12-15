@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PurchaseOrderService } from 'app/shared/services/purchase-order.service';
@@ -66,6 +66,7 @@ export interface PurchaseOrdersCountVM {
   selector: 'app-purchase-order-master',
   templateUrl: './purchase-order-master.component.html',
   styleUrls: ['./purchase-order-master.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PurchaseOrderMasterComponent implements OnInit {

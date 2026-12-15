@@ -1,8 +1,9 @@
-import { Component, ViewEncapsulation, Input } from '@angular/core';
+import { Component, ViewEncapsulation, Input, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal, ModalDismissReasons, NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'ngbd-modal-content',
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class="modal-header">
       <h4 class="modal-title">Hi there!</h4>
@@ -31,6 +32,7 @@ export class NgbdModalContent {
     selector: 'app-modals',
     templateUrl: './modals.component.html',
     styleUrls: ['./modals.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None,
 
 

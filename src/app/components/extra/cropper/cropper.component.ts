@@ -1,9 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ImageCroppedEvent  } from 'ngx-image-cropper';
 
 @Component({
   selector: 'app-cropper',
   templateUrl: './cropper.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./cropper.component.scss'],
 
 

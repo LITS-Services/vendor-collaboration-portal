@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-toastr',
   templateUrl: './toastr.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./toastr.component.scss'],
 
 

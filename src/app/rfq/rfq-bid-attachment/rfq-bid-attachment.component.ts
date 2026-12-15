@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
@@ -10,6 +10,7 @@ import { FileValidationService } from 'app/shared/auth/file-validation.service';
   selector: 'app-rfq-bid-attachment',
   templateUrl: './rfq-bid-attachment.component.html',
   styleUrls: ['./rfq-bid-attachment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqBidAttachmentComponent implements OnInit {

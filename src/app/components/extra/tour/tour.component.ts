@@ -1,10 +1,11 @@
-import { Component, OnDestroy, AfterViewChecked } from '@angular/core';
+import { Component, OnDestroy, AfterViewChecked, ChangeDetectionStrategy } from '@angular/core';
 import * as hopscotch from 'hopscotch';
 import { HighlightService } from 'app/shared/services/highlight.service';
 
 @Component({
   selector: 'app-tour',
   templateUrl: './tour.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./tour.component.scss'],
 
 

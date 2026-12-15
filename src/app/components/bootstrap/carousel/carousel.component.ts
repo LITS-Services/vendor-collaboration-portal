@@ -1,4 +1,4 @@
-import { Component, AfterViewChecked } from '@angular/core';
+import { Component, AfterViewChecked, ChangeDetectionStrategy } from '@angular/core';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { NgbCarouselConfig } from '@ng-bootstrap/ng-bootstrap';
 import { HighlightService } from 'app/shared/services/highlight.service';
@@ -8,6 +8,7 @@ import { HighlightService } from 'app/shared/services/highlight.service';
   templateUrl: './carousel.component.html',
   styleUrls: ['./carousel.component.scss'],
   providers: [NgbCarouselConfig], // add NgbCarouselConfig to the component providers
+  changeDetection: ChangeDetectionStrategy.Eager,
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 

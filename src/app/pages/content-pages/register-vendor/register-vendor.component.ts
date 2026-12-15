@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'app/shared/auth/auth.service';
@@ -19,6 +19,7 @@ import {
   selector: 'app-register-vendor',
   templateUrl: './register-vendor.component.html',
   styleUrls: ['./register-vendor.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RegisterVendorComponent implements OnInit {

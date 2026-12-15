@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { QuotationRequest } from '../../models/quotation-request.model';
 import { RfqService } from 'app/shared/services/rfq.service';
@@ -12,6 +12,7 @@ import { DatatableComponent } from '@swimlane/ngx-datatable';
   selector: 'app-rfq-list',
   templateUrl: './rfq-list.component.html',
   styleUrls: ['./rfq-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqListComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
 import { NewTenderComponent } from '../new-tender/new-tender.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -59,6 +59,7 @@ export interface Chart {
   selector: 'app-tender-master',
   templateUrl: './tender-master.component.html',
   styleUrls: ['./tender-master.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TenderMasterComponent implements OnInit {

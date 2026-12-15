@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ShipmentService } from 'app/shared/services/shipment.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-shipment-lines-modal',
   templateUrl: './shipment-lines-modal.component.html',
   styleUrls: ['./shipment-lines-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ShipmentLinesModalComponent implements OnInit {

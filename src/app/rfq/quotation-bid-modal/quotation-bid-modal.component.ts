@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectorRef, NgZone, ElementRef, TemplateRef } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef, NgZone, ElementRef, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BidSubmissionDetails } from '../../models/bid-submission.model';
 import { RfqService } from 'app/shared/services/rfq.service';
@@ -21,6 +21,7 @@ enum CreatedByType {
   selector: "app-quotation-bid-modal",
   templateUrl: "./quotation-bid-modal.component.html",
   styleUrls: ["./quotation-bid-modal.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class QuotationBidModalComponent implements OnInit {

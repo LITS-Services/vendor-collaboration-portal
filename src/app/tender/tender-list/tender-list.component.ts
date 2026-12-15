@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ColumnMode, DatatableComponent, SelectionType } from '@swimlane/ngx-datatable';
 import { NewTenderComponent } from '../new-tender/new-tender.component';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-tender-list',
   templateUrl: './tender-list.component.html',
   styleUrls: ['./tender-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TenderListComponent implements OnInit {

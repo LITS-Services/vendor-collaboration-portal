@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ShipmentService } from 'app/shared/services/shipment.service';
@@ -10,6 +10,7 @@ import Swal from 'sweetalert2';
   selector: 'app-shipment-details',
   templateUrl: './shipment-details.component.html',
   styleUrls: ['./shipment-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ShipmentDetailsComponent implements OnInit {

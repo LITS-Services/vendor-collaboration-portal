@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RfqService } from 'app/shared/services/rfq.service';
@@ -67,6 +67,7 @@ export interface QuotationRequestsCountVM {
   selector: 'app-rfq-master',
   templateUrl: './rfq-master.component.html',
   styleUrls: ['./rfq-master.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RfqMasterComponent implements OnInit {

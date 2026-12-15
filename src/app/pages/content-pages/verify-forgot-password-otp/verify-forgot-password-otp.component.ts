@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -11,6 +11,7 @@ import { finalize } from 'rxjs/operators';
   selector: 'app-verify-forgot-password-otp',
   templateUrl: './verify-forgot-password-otp.component.html',
   styleUrls: ['./verify-forgot-password-otp.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VerifyForgotPasswordOtpComponent implements OnInit {

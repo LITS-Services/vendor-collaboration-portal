@@ -8,7 +8,8 @@ import {
   Optional,
   Output,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -27,6 +28,7 @@ type ContactField = 'description' | 'type' | 'contactNumber';
   selector: 'app-company-contact-modal',
   templateUrl: './company-contact-modal.component.html',
   styleUrls: ['./company-contact-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CompanyContactModalComponent implements OnInit, OnChanges {

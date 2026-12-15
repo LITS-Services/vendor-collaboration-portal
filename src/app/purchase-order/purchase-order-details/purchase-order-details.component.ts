@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GrnDetailsComponent } from 'app/purchase-order/purchase-order-details/grn-details/grn-details.component';
 import { InvoiceComponent } from 'app/purchase-order/purchase-order-details/invoice/invoice.component';
@@ -17,6 +17,7 @@ import Swal from 'sweetalert2';
   selector: 'app-vendor-purchase-order-details',
   templateUrl: './purchase-order-details.component.html',
   styleUrls: ['./purchase-order-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PurchaseOrderDetailsComponent implements OnInit {

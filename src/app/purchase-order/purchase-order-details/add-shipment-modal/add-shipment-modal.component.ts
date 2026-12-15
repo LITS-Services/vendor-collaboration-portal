@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ShipmentService } from 'app/shared/services/shipment.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,6 +17,7 @@ export interface AddShipmentLine {
   selector: 'app-add-shipment-modal',
   templateUrl: './add-shipment-modal.component.html',
   styleUrls: ['./add-shipment-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AddShipmentModalComponent implements OnInit {

@@ -146,64 +146,64 @@
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>RFQ No.</label>
-              <input type="text" [value]="data?.rfqNo" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.rfqNo)" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>PR No.</label>
               <!-- Assuming PR No. maps to requisitionNo or other property; adjust if needed -->
-              <input type="text" [value]="data?.purchaseRequestNo" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.purchaseRequestNo)" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Status</label>
-              <input type="text" [value]="data?.requestStatus" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.requestStatus)" disabled class="form-control" />
             </div>
           </div>
 
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Owner</label>
-              <input type="text" [value]="data?.owner" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.owner)" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Date</label>
-              <input type="date" [value]="(data?.date | date:'yyyy-MM-dd')" disabled class="form-control" />
+              <input type="date" [value]="($safeNavigationMigration(data?.date) | date:'yyyy-MM-dd')" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Contact</label>
               <!-- If contact info is available in data, bind here -->
-              <input type="text" [value]="data?.contact" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.contact)" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Delivery Location</label>
-              <input type="text" [value]="data?.deliveryLocation" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.deliveryLocation)" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Quote Start</label>
-              <input type="date" [value]="(data?.startDate | date:'yyyy-MM-dd')" disabled class="form-control" />
+              <input type="date" [value]="($safeNavigationMigration(data?.startDate) | date:'yyyy-MM-dd')" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-4">
             <div class="form-group mb-2">
               <label>Quote End</label>
-              <input type="date" [value]="(data?.endDate | date:'yyyy-MM-dd')" disabled class="form-control" />
+              <input type="date" [value]="($safeNavigationMigration(data?.endDate) | date:'yyyy-MM-dd')" disabled class="form-control" />
             </div>
           </div>
           <div class="col-12">
             <div class="form-group mb-2">
               <label>Title</label>
-              <input type="text" [value]="data?.title" disabled class="form-control" />
+              <input type="text" [value]="$safeNavigationMigration(data?.title)" disabled class="form-control" />
             </div>
           </div>
 

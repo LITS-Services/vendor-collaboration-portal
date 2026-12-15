@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { FileValidationService } from 'app/shared/auth/file-validation.service';
@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
   selector: 'app-company-profile-attachment',
   templateUrl: './company-profile-attachment.component.html',
   styleUrls: ['./company-profile-attachment.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CompanyProfileAttachmentComponent implements OnInit, OnChanges {

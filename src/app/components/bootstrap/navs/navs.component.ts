@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {NgbNavChangeEvent} from '@ng-bootstrap/ng-bootstrap';
 
@@ -6,6 +6,7 @@ import {NgbNavChangeEvent} from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-navs',
   templateUrl: './navs.component.html',
   styleUrls: ['./navs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   schemas: [NO_ERRORS_SCHEMA]
 })
 export class NavsComponent {

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { DatatableComponent } from '@swimlane/ngx-datatable';
 import { AuthService } from 'app/shared/auth/auth.service';
 import { InvoiceQuery, PurchaseOrderService } from 'app/shared/services/purchase-order.service';
@@ -9,6 +9,7 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-invoice-list',
   templateUrl: './invoice-list.html',
   styleUrl: './invoice-list.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class InvoiceList implements OnInit, OnDestroy {
