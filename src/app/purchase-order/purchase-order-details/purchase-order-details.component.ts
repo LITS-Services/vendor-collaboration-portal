@@ -11,7 +11,6 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 import { finalize } from 'rxjs/operators';
-import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-vendor-purchase-order-details',
@@ -26,6 +25,8 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   @ViewChild('invoiceDetailComp') invoiceDetailComp?: InvoiceComponent;
   @ViewChild('returnDetailComp') returnDetailComp?: ReturnDetailsComponent;
   poDetails: any;
+  rejectionReason = '';
+  rejecting = false;
   loading = true;
   poId!: number;
   itemsExpanded: boolean = true;
@@ -428,36 +429,29 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     return res?.value?.result || res?.result || res?.items || res?.data?.items || res?.value?.items || [];
   }
 
-  rejectPurchaseOrder() {
-    if (!this.poId) {
-      return;
-    }
-
-    Swal.fire({
-      title: 'Reject Purchase Order?',
-      text: 'This action cannot be undone!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes, Reject',
-      cancelButtonText: 'Cancel',
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        this.loading = true;
-        this.spinner.show();
-        this.purchaseOrderService.rejectPurchaseOrder(this.poId)
-          .pipe(finalize(() => { this.spinner.hide(); }))
-          .subscribe({
-            next: () => {
-              this.loadPurchaseOrder();
-            },
-            error: () => {
-              this.loading = false;
-              this.toastr.error('Failed to reject Purchase Order');
-            }
-          });
-      }
+  openRejectionModal(template: TemplateRef<any>): void {
+    this.rejectionReason = '';
+    this.modalService.open(template, {
+      centered: true,
+      ariaLabelledBy: 'reject-po-title',
+      beforeDismiss: () => !this.rejecting
     });
+  }
+
+  submitRejection(modal: NgbModalRef): void {
+    const reason = this.rejectionReason.trim();
+    if (!this.poId || !reason || this.rejecting) return;
+
+    this.rejecting = true;
+    this.purchaseOrderService.rejectPurchaseOrder(this.poId, reason)
+      .pipe(finalize(() => this.rejecting = false))
+      .subscribe({
+        next: result => {
+          if (result?.isSuccess === false) return;
+          modal.close();
+          this.loadPurchaseOrder();
+        },
+        error: () => this.toastr.error('Failed to reject purchase order.')
+      });
   }
 }

@@ -35,9 +35,10 @@ export class PurchaseOrderService {
     return this.http.get<any>(`${this.baseUrl}/get-purchase-orders-by-vendor`, { params });
   }
 
-  rejectPurchaseOrder(purchaseOrderId: number) {
+  rejectPurchaseOrder(purchaseOrderId: number, rejectionReason: string) {
     const payload = {
-      purchaseOrderId: purchaseOrderId
+      purchaseOrderId,
+      rejectionReason
     };
     return this.http.post<any>(`${this.baseUrl}/reject-purchase-order`, payload);
   }

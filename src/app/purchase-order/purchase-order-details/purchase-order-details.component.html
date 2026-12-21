@@ -76,13 +76,6 @@
         </div>
       </div> -->
 
-      <!-- Reject Button Above PO Info Card -->
-      <!-- <div class="mb-2 d-flex justify-content-end">
-      <button class="btn btn-danger" (click)="rejectPurchaseOrder()">
-        Reject Purchase Order
-      </button>
-    </div> -->
-
       <!-- PO Info -->
       <div class="card shadow-sm mb-3">
         <div class="card-body po-info-card-body">
@@ -93,8 +86,8 @@
             </h5>
 
             <div class="d-flex align-items-center gap-2 flex-wrap">
-              <!-- DELETE button only on update -->
-              <button class="btn btn-danger" (click)="rejectPurchaseOrder()">
+              <button *ngIf="poDetails && poDetails.requestStatus !== 'Rejected' && poDetails.requestStatus !== 'Closed'"
+                type="button" class="btn btn-danger" (click)="openRejectionModal(rejectModal)">
                 <i class="ft-x-circle me-1"></i>
                 Reject PO
               </button>
@@ -150,6 +143,12 @@
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To PostCode</label>
               <input class="form-control form-control-sm" [value]="poDetails?.shipToPostCode" disabled>
+            </div>
+
+            <div *ngIf="poDetails?.requestStatus === 'Rejected'" class="col-12 mb-3">
+              <label for="po-rejection-reason" class="form-label small mb-1">Rejection Reason</label>
+              <textarea id="po-rejection-reason" class="form-control form-control-sm" rows="3"
+                [value]="poDetails.rejectionReason || '-'" readonly></textarea>
             </div>
           </div>
         </div>
@@ -363,6 +362,28 @@
     </div>
 
   </div>
+
+  <ng-template #rejectModal let-modal>
+    <form (ngSubmit)="submitRejection(modal)">
+      <div class="modal-header modal-header-soft">
+        <h5 class="modal-title" id="reject-po-title">Reject Purchase Order</h5>
+      </div>
+      <div class="modal-body modal-body-soft">
+        <p>Rejecting order <strong>{{ poDetails?.purchaseOrderNo }}</strong> cannot be undone.</p>
+        <label for="rejection-reason" class="form-label">Rejection Reason <span class="text-danger">*</span></label>
+        <textarea id="rejection-reason" name="rejectionReason" class="form-control" rows="4"
+          [(ngModel)]="rejectionReason" [readonly]="rejecting" required ngbAutofocus
+          placeholder="Enter the reason for rejection"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" [disabled]="rejecting"
+          (click)="modal.dismiss()">Cancel</button>
+        <button type="submit" class="btn btn-danger" [disabled]="rejecting || !rejectionReason.trim()">
+          {{ rejecting ? 'Submitting…' : 'Submit' }}
+        </button>
+      </div>
+    </form>
+  </ng-template>
 
   <ng-template #detailModal>
     <div class="modal-header modal-header-soft">
