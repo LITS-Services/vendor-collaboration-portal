@@ -32,7 +32,7 @@
           </div>
           <div>
             <input type="date" class="form-control form-control-sm" formControlName="shipmentDate"
-              [class.is-invalid]="!!dateError(item)">
+              [class.border-danger]="!!dateError(item)">
             <small class="text-danger d-block mt-1" *ngIf="dateError(item) as error">
               {{ error }}
             </small>

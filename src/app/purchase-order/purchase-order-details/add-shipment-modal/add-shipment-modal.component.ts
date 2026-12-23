@@ -48,11 +48,12 @@ export class AddShipmentModalComponent implements OnInit {
 
   quantityError(row: AbstractControl): string | null {
     const state = this.rowState(row);
-    if (state === 'partial' && this.isBlank(row.get('quantity')?.value)) {
+    const quantity = row.get('quantity');
+    if (state === 'partial' && quantity?.touched && this.isBlank(quantity.value)) {
       return 'Quantity is required';
     }
     if (state === 'invalid') {
-      const qty = Number(row.get('quantity')?.value);
+      const qty = Number(quantity?.value);
       const remaining = Number(row.get('remainingQty')?.value ?? 0);
       if (!Number.isFinite(qty) || qty <= 0) {
         return 'Quantity must be greater than zero';
@@ -65,7 +66,8 @@ export class AddShipmentModalComponent implements OnInit {
   }
 
   dateError(row: AbstractControl): string | null {
-    return this.rowState(row) === 'partial' && this.isBlank(row.get('shipmentDate')?.value)
+    const date = row.get('shipmentDate');
+    return date?.touched && this.isBlank(date.value) && this.rowState(row) === 'partial'
       ? 'Shipment date is required'
       : null;
   }
@@ -91,7 +93,6 @@ export class AddShipmentModalComponent implements OnInit {
 
   save(): void {
     if (!this.canSaveShipment()) {
-      this.itemsForm.controls.forEach(ctrl => ctrl.markAllAsTouched());
       this.toastr.warning('Enter both quantity and shipment date for each line you want to ship.');
       return;
     }
