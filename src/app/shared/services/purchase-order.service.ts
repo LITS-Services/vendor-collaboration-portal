@@ -5,6 +5,33 @@ import { withSkipToast } from 'app/shared/interceptor/response-handler.intercept
 import { environment } from 'environments/environment';
 import { Observable } from 'rxjs';
 
+export interface SalesOrderDetails {
+  id: number;
+  salesOrderNumber: string;
+  purchaseOrderId: number;
+  purchaseOrderNo: string;
+  requisitionNo?: string | null;
+  rfqNo?: string | null;
+  requestStatus?: string | null;
+  createdDate: string;
+  locationCode?: string | null;
+  shipToCountry?: string | null;
+  shipToCity?: string | null;
+  shipToPostCode?: string | null;
+  items: {
+    id: number;
+    purchaseOrderLineId: number;
+    lineNo?: number | null;
+    itemName?: string | null;
+    itemDescription?: string | null;
+    quantity: number;
+    shippedQuantity: number;
+    unitPrice: number;
+    amount: number;
+  }[];
+  totalAmount: number;
+}
+
 export interface InvoiceQuery {
   currentPage: number,
   pageSize: number,
@@ -21,6 +48,11 @@ export class PurchaseOrderService {
 
   getPurchaseOrderById(id: number) {
     return this.http.get<any>(`${this.baseUrl}/get-purchase-order-by-id?id=${id}`);
+  }
+
+  getSalesOrdersByPurchaseOrderNumber(purchaseOrderNumber: string, purchaseOrderId: number): Observable<SalesOrderDetails[]> {
+    const params = new HttpParams().set('purchaseOrderNumber', purchaseOrderNumber).set('purchaseOrderId', purchaseOrderId);
+    return this.http.get<SalesOrderDetails[]>(`${this.baseUrl}/get-sales-orders-by-purchase-order-number`, { params });
   }
 
   getPurchaseOrdersCount(userId: string): Observable<PurchaseOrdersCountVM> {

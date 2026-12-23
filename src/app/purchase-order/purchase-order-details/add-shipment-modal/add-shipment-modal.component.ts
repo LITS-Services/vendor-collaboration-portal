@@ -106,7 +106,7 @@ export class AddShipmentModalComponent implements OnInit {
       }));
 
     if (linesPayload.length === 0) {
-      this.toastr.warning('Enter a quantity for at least one purchase order line.');
+      this.toastr.warning('Enter a quantity for at least one sales order line.');
       return;
     }
 

@@ -5,8 +5,7 @@ import { InvoiceComponent } from 'app/purchase-order/purchase-order-details/invo
 import { ReturnDetailsComponent } from 'app/purchase-order/purchase-order-details/return-details/return-details.component';
 import { ShipmentDetailsComponent } from 'app/purchase-order/purchase-order-details/shipment-details/shipment-details.component';
 import { AddShipmentLine } from 'app/purchase-order/purchase-order-details/add-shipment-modal/add-shipment-modal.component';
-import { PurchaseOrderService } from 'app/shared/services/purchase-order.service';
-import { ShipmentService } from 'app/shared/services/shipment.service';
+import { PurchaseOrderService, SalesOrderDetails } from 'app/shared/services/purchase-order.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -25,14 +24,23 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   @ViewChild('invoiceDetailComp') invoiceDetailComp?: InvoiceComponent;
   @ViewChild('returnDetailComp') returnDetailComp?: ReturnDetailsComponent;
   poDetails: any;
+  salesOrders: SalesOrderDetails[] = [];
+  salesLoading = false;
+  salesError = false;
+  salesItemsExpanded = true;
   rejectionReason = '';
   rejecting = false;
   loading = true;
   poId!: number;
   itemsExpanded: boolean = true;
   selectedTab: any = 'po-details';
-  shipments: any[] = [];
-  shipmentTabItems: any[] = [];
+  get shipmentTabItems(): SalesOrderDetails['items'] {
+    return this.salesOrders[0]?.items ?? [];
+  }
+
+  get canAddShipment(): boolean {
+    return !this.salesLoading && !this.salesError && this.shipmentTabItems.some(item => this.remainingQty(item) > 0);
+  }
   grnList: any[] = [];
   invoiceList: any[] = [];
   returnsList: any[] = [];
@@ -42,7 +50,6 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   selectedReturnId?: number;
   modalTitle = '';
   modalRef?: NgbModalRef;
-  shipmentLoaded = false;
   grnLoaded = false;
   invoiceLoaded = false;
   returnsLoaded = false;
@@ -58,7 +65,6 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private purchaseOrderService: PurchaseOrderService,
-    private shipmentService: ShipmentService,
     private toastr: ToastrService,
     private router: Router,
     public cdr: ChangeDetectorRef,
@@ -77,7 +83,6 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.purchaseOrderService.getPurchaseOrderById(this.poId).subscribe({
       next: (res) => {
         this.poDetails = res;
-        this.refreshShipmentTabItems();
         this.loading = false;
         this.spinner.hide();
         this.cdr.detectChanges();
@@ -94,8 +99,32 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.router.navigate(['/purchase-order/purchase-order-list']);
   }
 
-  toggleItems() {
-    this.itemsExpanded = !this.itemsExpanded;
+  toggleItems(isSales = false) {
+    if (isSales) {
+      this.salesItemsExpanded = !this.salesItemsExpanded;
+    } else {
+      this.itemsExpanded = !this.itemsExpanded;
+    }
+  }
+
+  loadSalesOrders() {
+    if (!this.poDetails?.purchaseOrderNo || this.salesLoading) return;
+
+    this.salesLoading = true;
+    this.salesError = false;
+    this.salesOrders = [];
+    this.purchaseOrderService.getSalesOrdersByPurchaseOrderNumber(this.poDetails.purchaseOrderNo, this.poId)
+      .pipe(finalize(() => {
+        this.salesLoading = false;
+        this.cdr.markForCheck();
+      }))
+      .subscribe({
+        next: orders => {
+          if (Array.isArray(orders)) this.salesOrders = orders;
+          else this.salesError = true;
+        },
+        error: () => this.salesError = true
+      });
   }
 
   goToShipment() {
@@ -107,11 +136,8 @@ export class PurchaseOrderDetailsComponent implements OnInit {
 
   selectTab(tab: any) {
     this.selectedTab = tab;
+    if (tab === 'sales-orders' || tab === 'shipment-details') this.loadSalesOrders();
     this.cdr.detectChanges();
-
-    if (tab === 'shipment-details' && !this.shipmentLoaded) {
-      //this.loadShipments();
-    }
 
     if (tab === 'grn-details' && !this.grnLoaded) {
       this.loadGrnList();
@@ -124,27 +150,6 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     if (tab === 'returns-details' && !this.returnsLoaded) {
       this.loadReturnsList();
     }
-  }
-
-  loadShipments() {
-    this.loading = true;
-    this.spinner.show();
-    this.shipmentService.getAllShipmentDetailByPurchaseOrder(this.poId).subscribe({
-      next: (res) => {
-        this.shipments = this.extractRows(res);
-        this.shipmentLoaded = true;
-        this.loading = false;
-        this.spinner.hide();
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        this.shipments = [];
-        this.shipmentLoaded = true;
-        this.loading = false;
-        this.spinner.hide();
-        this.cdr.detectChanges();
-      }
-    });
   }
 
   loadGrnList() {
@@ -339,10 +344,6 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   modalShipmentLinesReady = false;
   addShipmentLines: AddShipmentLine[] = [];
 
-  refreshShipmentTabItems(): void {
-    this.shipmentTabItems = this.poDetails?.items ?? [];
-  }
-
   remainingQty(item: any): number {
     const ordered = Number(item?.quantity ?? item?.orderedQuantity ?? item?.qty ?? 0);
     const shipped = Number(item?.shippedQuantity ?? 0);
@@ -351,7 +352,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   }
 
   openShipmentLineDetail(row: any) {
-    this.selectedPoLineId = row.id || row.purchaseOrderLineId;
+    this.selectedPoLineId = row.purchaseOrderLineId;
     this.selectedOrderedQty = row.quantity ?? row.orderedQuantity ?? row.qty ?? 0;
     this.selectedItemName = row.itemName ?? row.item ?? '-';
 
@@ -361,15 +362,16 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.selectedReturnId = undefined;
 
     this.modalShipmentLinesReady = false;
-    this.modalTitle = 'Shipment Details';
+    this.modalTitle = `Shipment details for ${this.salesOrders[0].salesOrderNumber}`;
     this.modalRef = this.modalService.open(this.detailModal, { size: 'lg', centered: true, scrollable: true });
   }
 
   openAddShipment() {
+    if (!this.canAddShipment) return;
     this.addShipmentLines = this.shipmentTabItems
       .filter((item: any) => this.remainingQty(item) > 0)
       .map((item: any) => ({
-        purchaseOrderLineId: Number(item.purchaseOrderLineId || item.id),
+        purchaseOrderLineId: item.purchaseOrderLineId,
         itemName: item.itemName ?? item.item ?? '-',
         orderedQty: Number(item.quantity ?? item.orderedQuantity ?? item.qty ?? 0),
         shippedQty: Number(item.shippedQuantity ?? 0),
@@ -380,7 +382,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     this.selectedGrnId = undefined;
     this.selectedInvoicePoId = undefined;
     this.selectedReturnId = undefined;
-    this.modalTitle = 'Add new Shipment';
+    this.modalTitle = `Add shipment for ${this.salesOrders[0].salesOrderNumber}`;
     this.modalRef = this.modalService.open(this.addShipmentModal, { size: 'xl', centered: true, scrollable: true });
   }
 
@@ -391,7 +393,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
 
   onAddShipmentSaved() {
     this.closeModal();
-    this.loadPurchaseOrder();
+    this.loadSalesOrders();
   }
   // ----------------------------------
 

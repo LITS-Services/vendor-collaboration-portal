@@ -42,7 +42,12 @@
           <span>PURCHASE ORDER</span>
         </button>
 
-        <button (click)="selectTab('shipment-details')"
+        <button type="button" (click)="selectTab('sales-orders')" [disabled]="!poDetails?.purchaseOrderNo"
+          [ngClass]="{ 'tab-current': selectedTab === 'sales-orders' }" class="po-style-tab">
+          <span>SALES ORDERS</span>
+        </button>
+
+        <button (click)="selectTab('shipment-details')" [disabled]="!poDetails?.purchaseOrderNo"
           [ngClass]="{ 'tab-current': selectedTab === 'shipment-details' }" class="po-style-tab">
           <span>SHIPMENT DETAILS</span>
         </button>
@@ -65,28 +70,39 @@
     </div>
 
 
-    <div *ngIf="selectedTab === 'po-details'">
-      <!-- Action Bar -->
-      <!-- <div class="card cstm-ui-card mb-3 py-2 px-3 d-flex justify-content-start flex-wrap">
-        <div class="d-flex align-items-center">
-          <button class="btn btn-lg position-relative me-2" type="button" (click)="goBack()">
-            <img src="assets/img/svg-icons/back-icon.svg" alt="Back" class="back-icon" />
-          </button>
-          <h5 class="mt-2 fw-bold">Purchase Order Details</h5>
-        </div>
-      </div> -->
+    <ng-container *ngIf="selectedTab === 'po-details'">
+      <ng-container *ngTemplateOutlet="orderDetails; context: { $implicit: poDetails, isSales: false }"></ng-container>
+    </ng-container>
 
+    <div *ngIf="selectedTab === 'sales-orders' || selectedTab === 'shipment-details'" aria-live="polite">
+      <div *ngIf="salesLoading" class="card card-body">Loading sales order...</div>
+      <div *ngIf="salesError" class="alert alert-warning d-flex align-items-center justify-content-between">
+        Could not load the sales order.
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadSalesOrders()">Retry</button>
+      </div>
+      <div *ngIf="!salesLoading && !salesError && !salesOrders.length" class="card card-body">
+        No sales order is available for {{ poDetails?.purchaseOrderNo }} yet.
+      </div>
+    </div>
+
+    <div *ngIf="selectedTab === 'sales-orders'">
+      <ng-container *ngFor="let salesOrder of salesOrders">
+        <ng-container *ngTemplateOutlet="orderDetails; context: { $implicit: salesOrder, isSales: true }"></ng-container>
+      </ng-container>
+    </div>
+
+    <ng-template #orderDetails let-order let-isSales="isSales">
       <!-- PO Info -->
       <div class="card shadow-sm mb-3">
         <div class="card-body po-info-card-body">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
 
             <h5 class="mb-0 fw-bold">
-              Purchase Order Details
+              {{ isSales ? 'Sales Order Details' : 'Purchase Order Details' }}
             </h5>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-              <button *ngIf="poDetails && poDetails.requestStatus !== 'Rejected' && poDetails.requestStatus !== 'Closed'"
+            <div *ngIf="!isSales" class="d-flex align-items-center gap-2 flex-wrap">
+              <button *ngIf="order && order.requestStatus !== 'Rejected' && order.requestStatus !== 'Closed'"
                 type="button" class="btn btn-danger" (click)="openRejectionModal(rejectModal)">
                 <i class="ft-x-circle me-1"></i>
                 Reject PO
@@ -100,67 +116,72 @@
           </div>
 
           <div class="row">
+            <div *ngIf="isSales" class="col-12 col-md-6 col-lg-4 mb-3">
+              <label class="form-label small mb-1">SO No.</label>
+              <input class="form-control form-control-sm" [value]="order.salesOrderNumber" disabled>
+            </div>
+
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">PO No.</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.purchaseOrderNo" disabled>
+              <input class="form-control form-control-sm" [value]="order?.purchaseOrderNo" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Requisition No</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.requisitionNo || '-'" disabled>
+              <input class="form-control form-control-sm" [value]="order?.requisitionNo || '-'" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">RFQ No</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.rfqNo || '-'" disabled>
+              <input class="form-control form-control-sm" [value]="order?.rfqNo || '-'" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Status</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.requestStatus" disabled>
+              <input class="form-control form-control-sm" [value]="order?.requestStatus" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Date</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.createdDate | date:'yyyy-MM-dd'" disabled>
+              <input class="form-control form-control-sm" [value]="order?.createdDate | date:'yyyy-MM-dd'" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Location Code</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.locationCode" disabled>
+              <input class="form-control form-control-sm" [value]="order?.locationCode" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To Country</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.shipToCountry" disabled>
+              <input class="form-control form-control-sm" [value]="order?.shipToCountry" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To City</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.shipToCity" disabled>
+              <input class="form-control form-control-sm" [value]="order?.shipToCity" disabled>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4 mb-3">
               <label class="form-label small mb-1">Ship To PostCode</label>
-              <input class="form-control form-control-sm" [value]="poDetails?.shipToPostCode" disabled>
+              <input class="form-control form-control-sm" [value]="order?.shipToPostCode" disabled>
             </div>
 
-            <div *ngIf="poDetails?.requestStatus === 'Rejected'" class="col-12 mb-3">
+            <div *ngIf="!isSales && order?.requestStatus === 'Rejected'" class="col-12 mb-3">
               <label for="po-rejection-reason" class="form-label small mb-1">Rejection Reason</label>
               <textarea id="po-rejection-reason" class="form-control form-control-sm" rows="3"
-                [value]="poDetails.rejectionReason || '-'" readonly></textarea>
+                [value]="order.rejectionReason || '-'" readonly></textarea>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Items Section -->
-      <div class="d-flex justify-content-between align-items-center mb-2 cursor-pointer" (click)="toggleItems()">
+      <div class="d-flex justify-content-between align-items-center mb-2 cursor-pointer" (click)="toggleItems(isSales)">
         <h5 class="section-title m-0">Items</h5>
-        <i class="ft-chevron-down transition-icon" [ngClass]="{ 'rotate-icon': itemsExpanded }"></i>
+        <i class="ft-chevron-down transition-icon" [ngClass]="{ 'rotate-icon': (isSales ? salesItemsExpanded : itemsExpanded) }"></i>
       </div>
 
-      <div class="expand-wrapper" [ngClass]="{ 'expanded': itemsExpanded }">
+      <div class="expand-wrapper" [ngClass]="{ 'expanded': (isSales ? salesItemsExpanded : itemsExpanded) }">
         <div class="table-card table-card--items">
           <div class="table-inner table-inner--items">
             <div class="table__row table__row--head table__row--items">
@@ -171,7 +192,10 @@
             </div>
 
             <div class="table-scroll table-scroll--items">
-              <div class="table__row table__row--items" *ngFor="let item of poDetails?.items">
+              <div *ngIf="isSales && !order.items.length" class="p-3 text-muted">
+                No sales order lines are available yet.
+              </div>
+              <div class="table__row table__row--items" *ngFor="let item of order?.items">
                 <div><span class="item-title">{{ item.itemName }}</span></div>
                 <div class="small table-cell-description">{{ item.itemDescription }}</div>
                 <div class="text-center mono">{{ item.quantity }}</div>
@@ -183,17 +207,20 @@
       </div>
 
       <div class="text-end fw-bold mt-3">
-        Total: {{ poDetails?.totalAmount | number:'1.2-2' }}
+        Total: {{ order?.totalAmount | number:'1.2-2' }}
       </div>
-    </div>
+    </ng-template>
 
-    <div *ngIf="selectedTab === 'shipment-details'">
+    <div *ngIf="selectedTab === 'shipment-details' && salesOrders.length">
+      <div *ngIf="!shipmentTabItems.length" class="card card-body">
+        No sales order lines are available for {{ salesOrders[0].salesOrderNumber }} yet.
+      </div>
       <div class="d-flex justify-content-end mb-2">
-        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center" (click)="openAddShipment()">
+        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center" [disabled]="!canAddShipment" (click)="openAddShipment()">
           <i class="ft-plus me-1"></i> Add new Shipment
         </button>
       </div>
-      <ngx-datatable class="bootstrap core-bootstrap" [rows]="shipmentTabItems" [columnMode]="'force'"
+      <ngx-datatable class="bootstrap core-bootstrap" *ngIf="shipmentTabItems.length" [rows]="shipmentTabItems" [columnMode]="'force'"
         [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true"
         [loadingIndicator]="loading">
 
@@ -203,23 +230,13 @@
           </ng-template>
         </ngx-datatable-column>
 
-        <ngx-datatable-column name="Purchase Order No" prop="purchaseOrderNo" [sortable]="false" [width]="155" [minWidth]="140">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            {{ poDetails?.purchaseOrderNo || '-' }}
-          </ng-template>
+        <ngx-datatable-column name="Sales Order No" [sortable]="false" [width]="155" [minWidth]="140">
+          <ng-template ngx-datatable-cell-template>{{ salesOrders[0].salesOrderNumber }}</ng-template>
         </ngx-datatable-column>
-
-        <ngx-datatable-column name="Purchase Request No" prop="requisitionNo" [sortable]="false" [width]="165" [minWidth]="150">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            {{ poDetails?.requisitionNo ?? poDetails?.prNo ?? '-' }}
-          </ng-template>
+        <ngx-datatable-column name="Purchase Order No" [sortable]="false" [width]="155" [minWidth]="140">
+          <ng-template ngx-datatable-cell-template>{{ salesOrders[0].purchaseOrderNo }}</ng-template>
         </ngx-datatable-column>
-
-        <ngx-datatable-column name="RFQ No" prop="rfqNo" [sortable]="false" [width]="135" [minWidth]="120">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            {{ poDetails?.rfqNo ?? poDetails?.rfqNumber ?? '-' }}
-          </ng-template>
-        </ngx-datatable-column>
+        <ngx-datatable-column name="Line No" prop="lineNo" [sortable]="false" [width]="105"></ngx-datatable-column>
 
         <ngx-datatable-column name="Item Name" prop="itemName" [sortable]="false" [width]="160" [minWidth]="140"></ngx-datatable-column>
 
