@@ -61,11 +61,6 @@
           class="po-style-tab">
           <span>INVOICING</span>
         </button>
-
-        <button (click)="selectTab('returns-details')" [ngClass]="{ 'tab-current': selectedTab === 'returns-details' }"
-          class="po-style-tab">
-          <span>RETURNS</span>
-        </button>
       </nav>
     </div>
 
@@ -309,10 +304,6 @@
           (click)="postInvoice()" [disabled]="!canPostInvoice">
           Post Invoice
         </button>
-        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center"
-          (click)="requestInvoice()" [disabled]="requestingInvoice">
-          Request Invoice
-        </button>
       </div>
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="invoiceList" [columnMode]="'force'" [headerHeight]="50"
         (page)="selectedInvoiceId = undefined"
@@ -347,7 +338,7 @@
           </ng-template>
         </ngx-datatable-column>
         <ngx-datatable-column name="Post Status" prop="readyForPosting" [sortable]="false" [width]="130"
-          [canAutoResize]="false" headerClass="text-center" cellClass="text-center">
+          [canAutoResize]="false" headerClass="text-center" cellClass="justify-content-center text-center">
           <ng-template let-value="value" ngx-datatable-cell-template>
             <i class="post-status-icon" role="img" [ngClass]="value ? 'ft-check-circle text-success' : 'ft-clock text-muted'"
               [attr.aria-label]="value ? 'Ready for posting' : 'Not posted'"
