@@ -1,3 +1,39 @@
+.post-status-icon {
+  font-size: 1.15em;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+.invoice-selector {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+
+  input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #249d57;
+    cursor: inherit;
+    border-radius: 50%;
+
+    &:focus-visible {
+      outline: 2px solid #187542;
+      outline-offset: 3px;
+    }
+  }
+
+  &:hover input:enabled {
+    box-shadow: 0 0 0 4px rgba(36, 157, 87, 0.12);
+  }
+
+  &:has(input:disabled) {
+    cursor: wait;
+  }
+}
+
 .submit-bid-page {
 
   // === General Card Styling ===

@@ -42,7 +42,9 @@ export class PurchaseOrderDetailsComponent implements OnInit {
     return !this.salesLoading && !this.salesError && this.shipmentTabItems.some(item => this.remainingQty(item) > 0);
   }
   grnList: any[] = [];
-  invoiceList: any[] = [];
+  invoiceList: { id: number; readyForPosting: boolean }[] = [];
+  selectedInvoiceId?: number;
+  postingInvoice = false;
   returnsList: any[] = [];
   selectedShipmentId?: number;
   selectedGrnId?: number;
@@ -174,6 +176,7 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   }
 
   loadInvoiceList() {
+    this.selectedInvoiceId = undefined;
     this.loading = true;
     this.spinner.show();
     this.purchaseOrderService.getAllPoInvoices(this.poId, 1, 200).subscribe({
@@ -284,6 +287,33 @@ export class PurchaseOrderDetailsComponent implements OnInit {
   requestInvoiceFromGrn() {
     this.closeModal();
     this.selectTab('invoice-details');
+  }
+
+  get canPostInvoice(): boolean {
+    return !this.postingInvoice && this.invoiceList.some(
+      row => row.id === this.selectedInvoiceId && row.readyForPosting === false
+    );
+  }
+
+  postInvoice() {
+    const invoiceId = this.selectedInvoiceId;
+    if (!invoiceId || !this.canPostInvoice) return;
+
+    this.postingInvoice = true;
+    this.purchaseOrderService.postInvoice(invoiceId).pipe(
+      finalize(() => {
+        this.postingInvoice = false;
+        this.cdr.markForCheck();
+      })
+    ).subscribe({
+      next: result => {
+        if (result?.isSuccess === false) return;
+        this.invoiceList = this.invoiceList.map(row =>
+          row.id === invoiceId ? { ...row, readyForPosting: true } : row
+        );
+      },
+      error: () => { /* The response interceptor displays the error. */ }
+    });
   }
 
   requestInvoice() {

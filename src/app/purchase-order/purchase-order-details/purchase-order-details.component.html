@@ -304,34 +304,57 @@
     </div>
 
     <div *ngIf="selectedTab === 'invoice-details'">
-      <div class="d-flex justify-content-end mb-2">
+      <div class="d-flex justify-content-end gap-2 mb-2">
+        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center"
+          (click)="postInvoice()" [disabled]="!canPostInvoice">
+          Post Invoice
+        </button>
         <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center"
           (click)="requestInvoice()" [disabled]="requestingInvoice">
           Request Invoice
         </button>
       </div>
       <ngx-datatable class="bootstrap core-bootstrap" [rows]="invoiceList" [columnMode]="'force'" [headerHeight]="50"
+        (page)="selectedInvoiceId = undefined"
         [footerHeight]="50" [rowHeight]="50" [limit]="10" [scrollbarH]="true" [loadingIndicator]="loading">
-        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="75" [minWidth]="65">
+        <ngx-datatable-column name="" [sortable]="false" [width]="50" [canAutoResize]="false"
+          cellClass="justify-content-center px-0">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <label class="invoice-selector">
+              <input type="radio" name="invoiceToPost" [attr.aria-label]="'Select invoice ' + row.invoiceNo"
+                [checked]="selectedInvoiceId === row.id" [disabled]="postingInvoice"
+                (change)="selectedInvoiceId = row.id">
+            </label>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Sr. No." [sortable]="false" [width]="82" [canAutoResize]="false">
           <ng-template let-rowIndex="rowIndex" ngx-datatable-cell-template>
             <span>{{ rowIndex + 1 }}</span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Invoice No" prop="invoiceNo" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
-        <ngx-datatable-column name="Invoice Date" prop="invoiceDate" [sortable]="false" [width]="135" [minWidth]="125">
+        <ngx-datatable-column name="Invoice No" prop="invoiceNo" [sortable]="false" [width]="165" [minWidth]="150"></ngx-datatable-column>
+        <ngx-datatable-column name="Invoice Date" prop="invoiceDate" [sortable]="false" [width]="145" [minWidth]="135">
           <ng-template let-row="row" ngx-datatable-cell-template>
             {{ row.invoiceDate | date:'yyyy-MM-dd' }}
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false" [width]="150" [minWidth]="135"></ngx-datatable-column>
-        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false" [width]="145" [minWidth]="135">
+        <ngx-datatable-column name="GRN No" prop="grNumber" [sortable]="false" [width]="165" [minWidth]="150"></ngx-datatable-column>
+        <ngx-datatable-column name="Status" prop="requestStatus" [sortable]="false" [width]="220" [minWidth]="220">
           <ng-template ngx-datatable-cell-template let-value="value">
             <span class="status-pill" [ngClass]="mapStatusKey(value)">
               {{ value }}
             </span>
           </ng-template>
         </ngx-datatable-column>
-        <ngx-datatable-column name="Action" [sortable]="false" [width]="120" [minWidth]="115">
+        <ngx-datatable-column name="Post Status" prop="readyForPosting" [sortable]="false" [width]="130"
+          [canAutoResize]="false" headerClass="text-center" cellClass="text-center">
+          <ng-template let-value="value" ngx-datatable-cell-template>
+            <i class="post-status-icon" role="img" [ngClass]="value ? 'ft-check-circle text-success' : 'ft-clock text-muted'"
+              [attr.aria-label]="value ? 'Ready for posting' : 'Not posted'"
+              [title]="value ? 'Ready for posting' : 'Not posted'"></i>
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column name="Action" [sortable]="false" [width]="125" [canAutoResize]="false">
           <ng-template let-row="row" ngx-datatable-cell-template>
             <button class="btn btn-sm csm-remarks-btn d-inline-flex align-items-center gap-1"
               (click)="openInvoiceDetail(row)">
